@@ -208,7 +208,8 @@ function resetAll() {
 function switchNavTab(tab) {
     const navButtons = {
         players: document.getElementById('navPlayersBtn'),
-        managers: document.getElementById('navManagersBtn')
+        managers: document.getElementById('navManagersBtn'),
+        team: document.getElementById('navTeamBtn')
     };
 
     Object.entries(navButtons).forEach(([key, btn]) => {
@@ -234,6 +235,9 @@ function switchNavTab(tab) {
         if (el) el.scrollIntoView({ behavior: 'smooth' });
     } else if (tab === 'managers') {
         const el = document.getElementById('managersSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else if (tab === 'team') {
+        const el = document.getElementById('teamAssignmentSection');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 }
@@ -629,10 +633,20 @@ async function handleAuthSubmit(e) {
         } else {
             const cred = await signInWithEmailAndPassword(auth, emailInput, pass);
             currentUser = cred.user;
+
+            const snap = await getDoc(doc(db, "users", cred.user.uid));
+            const fetchedUsername = snap.exists() && snap.data().username
+                ? snap.data().username
+                : cred.user.email.split("@")[0];
+            currentUserProfile = {
+                ...(snap.exists() ? snap.data() : {}),
+                username: fetchedUsername,
+                email: cred.user.email
+            };
             // Cập nhật Navbar ngay lập tức không cần đợi Firestore
             updateAuthUI();
             setAuthModalOpen(false);
-            toast('Đăng nhập thành công!');
+            toast(`Đăng nhập thành công! Xin chào ${currentUserProfile.username}`);
 
             // Tải thêm profile từ Firestore ở nền
             loadUserProfile(cred.user).then(profile => {
