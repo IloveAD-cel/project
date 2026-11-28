@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eFHUB 27 - Players & Managers</title>
+    <title>eFHUB 27</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -32,6 +32,7 @@
                 <nav id="mainNav" class="flex items-center gap-5 text-sm font-medium">
                     <button id="navPlayersBtn" type="button" onclick="switchNavTab('players')" class="text-slate-400 hover:text-ef-lime transition cursor-pointer">Players</button>
                     <button id="navManagersBtn" type="button" onclick="switchNavTab('managers')" class="text-slate-400 hover:text-ef-lime transition cursor-pointer">Managers</button>
+                    <button id="navTeamBtn" type="button" onclick="switchNavTab('team')" class="text-slate-400 hover:text-ef-lime transition cursor-pointer">Dev Team</button>
                 </nav>
             </div>
             <div class="flex items-center gap-2.5">
@@ -169,7 +170,97 @@
     <span id="toastMsg"></span>
 </div>
 
+    <!-- BẢNG PHÂN CÔNG NHIỆM VỤ -->
+<section id="teamAssignmentSection" class="max-w-7xl mx-auto px-4 pb-12 pt-2">
+    <div class="bg-ef-surface border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+            <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-lg sm:text-xl text-white">
+                Bảng Phân Công Nhiệm Vụ Nhóm 8 <span class="text-ef-lime">(Lớp 12A10)</span>
+            </h2>
+            <span class="text-xs text-slate-400">Tin 12 • Project Overview</span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                    <tr class="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-ef-panel/60">
+                        <th class="py-3 px-4 rounded-tl-xl w-16">STT</th>
+                        <th class="py-3 px-4 w-56">Họ và Tên (Vai trò)</th>
+                        <th class="py-3 px-4">Nhiệm vụ phân công</th>
+                        <th class="py-3 px-4 rounded-tr-xl text-right w-36">Tiến độ</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-xs sm:text-sm">
+                    <tr class="hover:bg-white/[0.03] transition">
+                        <td class="py-4 px-4 font-bold text-slate-300 align-top">43</td>
+                        <td class="py-4 px-4 align-top">
+                            <div class="font-bold text-white">Huỳnh Ngọc Tùng</div>
+                            <div class="text-xs font-medium text-ef-lime mt-0.5">JS Lead</div>
+                        </td>
+                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                            Phát triển toàn bộ hệ thống JavaScript, đồng bộ Firebase Auth &amp; Firestore Cloud, bộ lọc/tìm kiếm &amp; trang chi tiết cầu thủ
+                        </td>
+                        <td class="py-4 px-4 text-right align-top">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                100% Hoàn Thành
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-white/[0.03] transition">
+                        <td class="py-4 px-4 font-bold text-slate-300 align-top">17</td>
+                        <td class="py-4 px-4 align-top">
+                            <div class="font-bold text-white">Trần Hạo Lâm</div>
+                            <div class="text-xs font-medium text-ef-lime mt-0.5">Design Lead</div>
+                        </td>
+                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                            Dựng khung cấu trúc HTML5 tổng thể, định hướng giao diện dark mode eFHUB 27, thiết kế CSS &amp; tối ưu Responsive
+                        </td>
+                        <td class="py-4 px-4 text-right align-top">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                100% Hoàn Thành
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-white/[0.03] transition">
+                        <td class="py-4 px-4 font-bold text-slate-300 align-top">09</td>
+                        <td class="py-4 px-4 align-top">
+                            <div class="font-bold text-white">Bùi Trung Hiếu</div>
+                            <div class="text-xs font-medium text-ef-lime mt-0.5">Data Collector</div>
+                        </td>
+                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                            Đề xuất phương pháp triển khai, tổng hợp dữ liệu cầu thủ – huấn luyện viên, booster &amp; kiểm tra chéo thông tin
+                        </td>
+                        <td class="py-4 px-4 text-right align-top">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                100% Hoàn Thành
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr class="hover:bg-white/[0.03] transition">
+                        <td class="py-4 px-4 font-bold text-slate-300 align-top">07</td>
+                        <td class="py-4 px-4 align-top">
+                            <div class="font-bold text-white">Viên Ngọc Hoàng Bảo</div>
+                            <div class="text-xs font-medium text-ef-lime mt-0.5">Content Creator</div>
+                        </td>
+                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                            Lên ý tưởng concept giao diện &amp; trải nghiệm người dùng, sưu tầm hình ảnh chân dung cầu thủ/HLV &amp; tư liệu trực quan
+                        </td>
+                        <td class="py-4 px-4 text-right align-top">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                100% Hoàn Thành
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
     <script type="module" src="js_source.js"></script>
-    
+
 </body>
 </html>
