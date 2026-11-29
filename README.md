@@ -11,3 +11,5 @@ mỗi lần thì ghi một cái log dưới này:
 16/11/26 -6:40 - Siêu rút gọn code
 
 17/11/26 - 22:46 - QOL, đăng nhập 
+
+29/11/26 - 11:29 - Thêm những cái cần thiết cho bảng điểm
