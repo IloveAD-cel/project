@@ -970,4 +970,169 @@ async function handleAuthSubmit(e) {
     }
 
     const originalText = submitBtn ? submitBtn.textContent : t('sign_in');
-    if (submitBtn)
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('signing_in');
+    }
+
+    try {
+        if (currentAuthMode === 'signup') {
+            const cred = await createUserWithEmailAndPassword(auth, emailInput, pass);
+            currentUser = cred.user;
+            currentUserProfile = await saveUserProfile(cred.user, usernameInput);
+            updateAuthUI();
+            toast(t('toast_signup_success', { name: currentUserProfile.username }));
+        } else {
+            const cred = await signInWithEmailAndPassword(auth, emailInput, pass);
+            currentUser = cred.user;
+
+            const snap = await getDoc(doc(db, "users", cred.user.uid));
+            const fetchedUsername = snap.exists() && snap.data().username
+                ? snap.data().username
+                : cred.user.email.split("@")[0];
+            currentUserProfile = {
+                ...(snap.exists() ? snap.data() : {}),
+                username: fetchedUsername,
+                email: cred.user.email
+            };
+            updateAuthUI();
+            setAuthModalOpen(false);
+            toast(t('toast_signin_success', { name: currentUserProfile.username }));
+
+            loadUserProfile(cred.user).then(profile => {
+                currentUserProfile = profile;
+                updateAuthUI();
+            }).catch(() => {});
+            return;
+        }
+        setAuthModalOpen(false);
+    } catch (error) {
+        toast(t('toast_error', { msg: error.message }));
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    }
+}
+
+async function handleSignOut() {
+    if (!auth) return;
+    try {
+        await signOut(auth);
+        currentUser = null;
+        currentUserProfile = null;
+        updateAuthUI();
+        toast(t('toast_signout_success'));
+    } catch (error) {
+        toast(t('toast_signout_error', { msg: error.message }));
+    }
+}
+
+if (auth) {
+    onAuthStateChanged(auth, async (user) => {
+        currentUser = user || null;
+        if (user) {
+            try {
+                currentUserProfile = await loadUserProfile(user);
+            } catch (err) {
+                currentUserProfile = {
+                    username: user.email ? user.email.split('@')[0] : 'Manager',
+                    email: user.email || ''
+                };
+            }
+        } else {
+            currentUserProfile = null;
+        }
+        updateAuthUI();
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const authNavContainer = document.getElementById('authNavContainer');
+    if (authNavContainer) {
+        authNavContainer.addEventListener('click', (e) => {
+            if (e.target.closest('#openSignInBtn')) {
+                openAuthModal('signin');
+            } else if (e.target.closest('#openSignUpBtn')) {
+                openAuthModal('signup');
+            } else if (e.target.closest('#signOutBtn')) {
+                handleSignOut();
+            }
+        });
+    }
+
+    const authForm = document.getElementById('authForm');
+    if (authForm) {
+        authForm.addEventListener('submit', handleAuthSubmit);
+    }
+
+    const toggleBtn = document.getElementById('authToggleBtn');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            openAuthModal(currentAuthMode === 'signup' ? 'signin' : 'signup');
+        });
+    }
+
+    const closeBtn = document.getElementById('closeAuthModalBtn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => setAuthModalOpen(false));
+    }
+
+    const authModal = document.getElementById('authModal');
+    if (authModal) {
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                setAuthModalOpen(false);
+            }
+        });
+    }
+
+    applyStaticTranslations();
+    updateAuthUI();
+});
+
+function toast(msg) {
+    const tEl = document.getElementById('toast');
+    const msgEl = document.getElementById('toastMsg');
+    if (!tEl || !msgEl) return;
+    msgEl.textContent = msg;
+    tEl.classList.remove('translate-y-20', 'opacity-0');
+    setTimeout(() => tEl.classList.add('translate-y-20', 'opacity-0'), 2200);
+}
+
+// BIND TO WINDOW SCOPE
+window.state = state;
+window.setLanguage = setLanguage;
+window.toggleLanguage = toggleLanguage;
+window.onFilterChange = onFilterChange;
+window.renderPlayers = renderPlayers;
+window.handleSearch = handleSearch;
+window.openAuthModal = openAuthModal;
+window.setAuthModalOpen = setAuthModalOpen;
+window.handleAuthSubmit = handleAuthSubmit;
+window.handleSignOut = handleSignOut;
+window.resetAll = resetAll;
+window.switchNavTab = switchNavTab;
+window.openPlayer = openPlayer;
+window.changeLevel = changeLevel;
+window.openManager = openManager;
+window.closeModal = closeModal;
+window.closeSubModal = closeSubModal;
+window.loadPlayerProfile = loadPlayerProfile;
+window.handleLevelSliderInput = handleLevelSliderInput;
+window.renderPlayerModal = renderPlayerModal;
+window.autoAllocate = autoAllocate;
+window.resetPts = resetPts;
+window.stepPt = stepPt;
+window.openBoosterPicker = openBoosterPicker;
+window.setBooster = setBooster;
+window.openPosModal = openPosModal;
+window.togglePosToken = togglePosToken;
+window.toggleShowAllPlayers = toggleShowAllPlayers;
+
+// RENDER NGAY LẬP TỨC
+applyStaticTranslations();
+renderFilters();
+renderPlayers();
+renderManagers();
