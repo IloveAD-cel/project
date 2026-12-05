@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eFHUB Sports News</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { background: #101218; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Barlow Condensed', sans-serif; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #101218; }
+        ::-webkit-scrollbar-thumb { background: #2e323e; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4fc24; }
+    </style>
+</head>
+<body class="p-4 sm:p-5 antialiased">
+    <!-- Masthead -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#d4fc24] animate-pulse"></span>
+            <h1 id="sourceTitle" class="font-display italic font-extrabold text-2xl tracking-wide text-white uppercase">
+                VNEXPRESS <span class="text-[#d4fc24]">THỂ THAO</span>
+            </h1>
+        </div>
+        <span id="statusBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
+            Đang cập nhật tin mới nhất...
+        </span>
+    </div>
+
+    <!-- News Container -->
+    <div id="newsContainer" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-pulse">
+            <div class="h-44 rounded-xl bg-white/5"></div>
+            <div class="h-44 rounded-xl bg-white/5"></div>
+            <div class="h-44 rounded-xl bg-white/5"></div>
+            <div class="h-44 rounded-xl bg-white/5"></div>
+        </div>
+    </div>
+
+    <script>
+        const SOURCES = {
+            vnexpress: {
+                title: 'VNEXPRESS <span class="text-[#d4fc24]">THỂ THAO</span>',
+                rss: 'https://vnexpress.net/rss/the-thao.rss',
+                home: 'https://vnexpress.net/the-thao'
+            },
+            tuoitre: {
+                title: 'TUỔI TRẺ <span class="text-[#d4fc24]">THỂ THAO</span>',
+                rss: 'https://tuoitre.vn/rss/the-thao.rss',
+                home: 'https://tuoitre.vn/the-thao.htm'
+            },
+            dantri: {
+                title: 'DÂN TRÍ <span class="text-[#d4fc24]">THỂ THAO</span>',
+                rss: 'https://dantri.com.vn/rss/the-thao.rss',
+                home: 'https://dantri.com.vn/the-thao.htm'
+            }
+        };
+
+        const FALLBACK_NEWS = [
+            {
+                title: "Cuộc đua vô địch Champions League bước vào giai đoạn tăng tốc đầy kịch tính",
+                desc: "Các ông lớn châu Âu như Real Madrid, Barcelona, Man City và Arsenal đồng loạt tung ra đội hình mạnh nhất cho vòng đấu quyết định.",
+                link: "https://vnexpress.net/the-thao",
+                pubDate: "Hôm nay",
+                img: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=75"
+            },
+            {
+                title: "Thế hệ sao trẻ bùng nổ: Lamine Yamal và Jude Bellingham dẫn đầu bảng xếp hạng phong độ",
+                desc: "Những màn trình diễn ấn tượng ở cả cấp CLB lẫn đội tuyển quốc gia giúp bộ đôi ngôi sao trẻ trở thành tâm điểm của bóng đá thế giới.",
+                link: "https://vnexpress.net/the-thao",
+                pubDate: "Hôm nay",
+                img: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=75"
+            },
+            {
+                title: "Nhìn lại những huyền thoại Quả Bóng Vàng: Từ Kaká, Ronaldinho đến kỷ nguyên Messi – Ronaldo",
+                desc: "Hơn hai thập kỷ qua đã chứng kiến những màn trình diễn siêu hạng và các kỷ lục ghi bàn khó phá vỡ của bóng đá hiện đại.",
+                link: "https://tuoitre.vn/the-thao.htm",
+                pubDate: "Hôm nay",
+                img: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=75"
+            },
+            {
+                title: "Phân tích chiến thuật: Possession Game, Quick Counter hay Long Ball Counter đang thống trị?",
+                desc: "Các HLV hàng đầu như Pep Guardiola, Xabi Alonso và Carlo Ancelotti tiếp tục định hình xu hướng pressing và kiểm soát không gian.",
+                link: "https://dantri.com.vn/the-thao.htm",
+                pubDate: "Hôm nay",
+                img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=75"
+            },
+            {
+                title: "Ngoại hạng Anh cuối tuần: Đại chiến top 4 và áp lực trên băng ghế huấn luyện",
+                desc: "Lịch thi đấu dày đặc buộc các đội bóng phải xoay tua hợp lý nhằm giữ thể lực cho chặng nước rút của mùa giải.",
+                link: "https://vnexpress.net/the-thao",
+                pubDate: "Hôm nay",
+                img: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=75"
+            }
+        ];
+
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html || '';
+            return (tmp.textContent || tmp.innerText || '').trim();
+        }
+
+        function extractImage(item) {
+            if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
+            if (item.enclosure && item.enclosure.link) return item.enclosure.link;
+            const match = (item.description || '').match(/<img[^>]+src=["']([^"']+)["']/i);
+            return match ? match[1] : 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=75';
+        }
+
+        function renderNews(items, isLive) {
+            const container = document.getElementById('newsContainer');
+            const badge = document.getElementById('statusBadge');
+            badge.innerHTML = isLive
+                ? '<i class="fa-solid fa-rss text-[#d4fc24] mr-1"></i> Tin trực tuyến (RSS Live)'
+                : '<i class="fa-solid fa-newspaper text-[#d4fc24] mr-1"></i> Điểm tin nổi bật';
+
+            if (!items.length) {
+                container.innerHTML = '<p class="text-sm text-slate-400">Không có bài viết nào.</p>';
+                return;
+            }
+
+            const [hero, ...rest] = items;
+            const heroHtml = `
+                <a href="${hero.link}" target="_blank" rel="noopener noreferrer" class="group block bg-[#181b23] hover:bg-[#1e222d] border border-white/10 hover:border-[#d4fc24]/50 rounded-2xl overflow-hidden transition">
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                        <div class="md:col-span-5 h-52 md:h-auto overflow-hidden bg-black">
+                            <img src="${hero.img}" alt="" onerror="this.src='https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=75'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="md:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                            <div>
+                                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#d4fc24] text-black mb-2">Tiêu điểm</span>
+                                <h2 class="text-base sm:text-lg font-bold text-white group-hover:text-[#d4fc24] transition leading-snug">${hero.title}</h2>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-2 line-clamp-3 leading-relaxed">${hero.desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/5">
+                                <span><i class="fa-regular fa-clock mr-1"></i>${hero.pubDate}</span>
+                                <span class="text-[#d4fc24] font-semibold">Đọc bài gốc <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            `;
+
+            const gridHtml = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    ${rest.slice(0, 8).map(item => `
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="group flex gap-3 bg-[#181b23] hover:bg-[#1e222d] border border-white/10 hover:border-[#d4fc24]/40 rounded-xl p-3 transition">
+                            <div class="w-24 h-20 rounded-lg overflow-hidden shrink-0 bg-black">
+                                <img src="${item.img}" alt="" onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=400&q=70'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="min-w-0 flex-1 flex flex-col justify-between">
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-[#d4fc24] transition line-clamp-2 leading-snug">${item.title}</h3>
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1.5">
+                                    <span class="truncate">${item.pubDate}</span>
+                                    <span class="text-[#d4fc24] shrink-0 ml-2">Xem <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    `).join('')}
+                </div>
+            `;
+
+            container.innerHTML = heroHtml + gridHtml;
+        }
+
+        async function loadFeed() {
+            const params = new URLSearchParams(window.location.search);
+            const key = params.get('source') || 'vnexpress';
+            const src = SOURCES[key] || SOURCES.vnexpress;
+            document.getElementById('sourceTitle').innerHTML = src.title;
+
+            try {
+                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.rss)}`;
+                const res = await fetch(apiUrl);
+                if (!res.ok) throw new Error('RSS fetch failed');
+                const data = await res.json();
+                if (data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
+                    const parsed = data.items.map(it => ({
+                        title: stripHtml(it.title),
+                        desc: stripHtml(it.description),
+                        link: it.link || src.home,
+                        pubDate: it.pubDate ? it.pubDate.slice(0, 16) : 'Mới cập nhật',
+                        img: extractImage(it)
+                    }));
+                    renderNews(parsed, true);
+                    return;
+                }
+            } catch (e) {
+                console.warn('RSS fallback triggered:', e);
+            }
+            renderNews(FALLBACK_NEWS, false);
+        }
+
+        loadFeed();
+    </script>
+</body>
+</html>

@@ -21,6 +21,159 @@
     <link rel="stylesheet" href="css_source.css">
 </head>
 <body class="bg-ef-bg text-white antialiased selection:bg-ef-lime selection:text-black">
+    <!-- NỀN ĐỘNG CINEMATIC: KAKÁ (#22) SÚT TRÁI BANH LĂN QUA LẠI -->
+    <div class="cinematic-bg" aria-hidden="true">
+        <div class="stadium-beam beam-left"></div>
+        <div class="stadium-beam beam-right"></div>
+        <div class="stadium-dust"></div>
+        <div class="pitch-floor"></div>
+
+        <div class="action-stage">
+            <!-- Cầu thủ phong cách Kaká (AC Milan #22) -->
+            <div class="kaka-wrapper">
+                <svg class="kaka-svg" viewBox="0 0 220 290" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Họa tiết sọc đỏ đen đặc trưng áo AC Milan -->
+                        <pattern id="milanStripes" width="12" height="12" patternUnits="userSpaceOnUse">
+                            <rect width="6" height="12" fill="#b91c1c"/>
+                            <rect x="6" width="6" height="12" fill="#111318"/>
+                        </pattern>
+                        <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f3c6a5"/>
+                            <stop offset="100%" stop-color="#c68b67"/>
+                        </linearGradient>
+                        <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4a2e1f"/>
+                            <stop offset="100%" stop-color="#1c110b"/>
+                        </linearGradient>
+                        <linearGradient id="shortGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="100%" stop-color="#cbd5e1"/>
+                        </linearGradient>
+                        <linearGradient id="bootGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="65%" stop-color="#e2e8f0"/>
+                            <stop offset="100%" stop-color="#d4fc24"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Bóng đổ dưới chân cầu thủ -->
+                    <ellipse cx="98" cy="272" rx="52" ry="11" fill="rgba(0,0,0,0.65)"/>
+
+                    <!-- Chân trụ (chân trái) -->
+                    <g id="standing-leg">
+                        <!-- Đùi trái & quần -->
+                        <path d="M84 166 L66 206 L84 210 L98 172 Z" fill="url(#shortGrad)"/>
+                        <!-- Bắp chân -->
+                        <path d="M68 206 L62 232 L76 234 L82 208 Z" fill="url(#skinGrad)"/>
+                        <!-- Tất đen sọc đỏ -->
+                        <path d="M62 230 L58 262 L73 263 L76 232 Z" fill="#111318"/>
+                        <rect x="61" y="232" width="15" height="4" fill="#dc2626" transform="rotate(6 68 234)"/>
+                        <!-- Giày chân trụ -->
+                        <path d="M56 260 L82 263 C88 264 89 271 81 272 L54 270 C50 269 52 261 56 260 Z" fill="url(#bootGrad)" stroke="#0f172a" stroke-width="1"/>
+                    </g>
+
+                    <!-- Chân sút (chân phải - có animation vung & sút bóng) -->
+                    <g class="kaka-kick-leg">
+                        <!-- Ống quần phải + số 22 nhỏ -->
+                        <path d="M95 162 L124 196 L104 206 L84 172 Z" fill="url(#shortGrad)"/>
+                        <text x="98" y="189" fill="#b91c1c" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="11" transform="rotate(18 98 189)">22</text>
+                        <!-- Bắp chân phải -->
+                        <path d="M107 202 L120 228 L133 222 L121 195 Z" fill="url(#skinGrad)"/>
+                        <!-- Tất đen sọc đỏ trắng -->
+                        <path d="M119 226 L133 256 L146 249 L132 220 Z" fill="#111318"/>
+                        <path d="M120 227 L133 221 L135 225 L122 231 Z" fill="#dc2626"/>
+                        <!-- Giày Predator sút bóng -->
+                        <path d="M132 254 L158 248 C165 247 167 255 160 259 L135 266 C130 267 129 257 132 254 Z" fill="url(#bootGrad)" stroke="#0f172a" stroke-width="1.2"/>
+                        <path d="M143 252 L152 250 L150 257 L141 259 Z" fill="#dc2626"/>
+                    </g>
+
+                    <!-- Thân trên, đầu & tay (nghiêng theo đà sút) -->
+                    <g class="kaka-upper-body">
+                        <!-- Tay sau giữ thăng bằng -->
+                        <path d="M84 102 L48 124 L54 134 L88 114 Z" fill="url(#milanStripes)"/>
+                        <path d="M48 124 L30 140 L37 148 L55 133 Z" fill="url(#skinGrad)"/>
+
+                        <!-- Thân áo sọc đỏ đen AC Milan -->
+                        <path d="M82 94 C94 88 112 90 120 100 L114 166 C103 171 89 170 80 165 Z" fill="url(#milanStripes)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                        <!-- Viền cổ áo & sọc vai trắng mảnh -->
+                        <path d="M90 92 Q102 100 112 93" fill="none" stroke="#ffffff" stroke-width="2"/>
+                        <!-- Số 22 nổi bật trên ngực/hông áo -->
+                        <text x="90" y="142" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" opacity="0.92">22</text>
+
+                        <!-- Cổ -->
+                        <path d="M95 78 L107 79 L106 94 L94 93 Z" fill="url(#skinGrad)"/>
+
+                        <!-- Đầu & gương mặt góc nghiêng Kaká -->
+                        <g id="kaka-head">
+                            <!-- Khuôn mặt thanh tú góc nghiêng nhìn xuống bóng -->
+                            <path d="M96 52 C110 50 121 58 120 71 C119 80 113 86 105 86 C97 86 92 79 92 69 Z" fill="url(#skinGrad)"/>
+                            <!-- Sống mũi & mắt sắc nét -->
+                            <path d="M119 66 L123 71 L119 73" fill="url(#skinGrad)"/>
+                            <circle cx="114" cy="65" r="1.4" fill="#1e293b"/>
+                            <path d="M111 62 L117 62" stroke="#2c1a10" stroke-width="1.3" stroke-linecap="round"/>
+                            <!-- Mái tóc nâu bồng bềnh đặc trưng của Kaká -->
+                            <path d="M91 66 C87 54 94 42 108 42 C119 42 126 49 124 59 C120 55 114 54 109 57 C104 59 102 66 99 72 C95 74 92 71 91 66 Z" fill="url(#hairGrad)"/>
+                            <path d="M104 44 C112 43 119 46 122 52" fill="none" stroke="#784f36" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                        </g>
+
+                        <!-- Tay trước đánh nhịp -->
+                        <g class="kaka-front-arm">
+                            <path d="M106 102 L132 122 L125 132 L100 114 Z" fill="url(#milanStripes)"/>
+                            <path d="M131 122 L152 132 L147 141 L126 131 Z" fill="url(#skinGrad)"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Hiệu ứng vòng sóng xung kích tại điểm sút -->
+            <div class="kick-shockwave"></div>
+
+            <!-- Trái banh Champions League / Modern Starball lăn & bay qua lại -->
+            <div class="ball-track-x">
+                <div class="ball-ground-shadow"></div>
+                <div class="ball-arc-y">
+                    <div class="ball-trail"></div>
+                    <div class="ball-glow"></div>
+                    <div class="ball-sphere">
+                        <svg class="ball-spin" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="proBallBase" cx="45%" cy="40%" r="55%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="68%" stop-color="#cbd5e1"/>
+                                    <stop offset="100%" stop-color="#64748b"/>
+                                </radialGradient>
+                                <linearGradient id="starPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#1e293b"/>
+                                    <stop offset="100%" stop-color="#090b10"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="50" fill="url(#proBallBase)"/>
+                            <!-- Các đường ghép múi bóng tinh tế -->
+                            <g stroke="#334155" stroke-width="1.2" fill="none" opacity="0.65">
+                                <circle cx="50" cy="50" r="36" stroke-dasharray="10 8"/>
+                                <line x1="50" y1="29" x2="50" y2="6"/>
+                                <line x1="70" y1="43" x2="94" y2="35"/>
+                                <line x1="62" y1="67" x2="78" y2="90"/>
+                                <line x1="38" y1="67" x2="22" y2="90"/>
+                                <line x1="30" y1="43" x2="6" y2="35"/>
+                            </g>
+                            <!-- Ngôi sao trung tâm phong cách C1 viền vàng chanh neon -->
+                            <polygon points="50,27 56,41 71,42 59,52 63,67 50,58 37,67 41,52 29,42 44,41" fill="url(#starPanel)" stroke="#d4fc24" stroke-width="1.4" stroke-linejoin="round"/>
+                            <!-- Các mảng ngôi sao vệ tinh ở rìa bóng -->
+                            <polygon points="50,-2 58,10 50,18 42,10" fill="url(#starPanel)" stroke="#38bdf8" stroke-width="0.9"/>
+                            <polygon points="102,34 88,30 82,42 94,48" fill="url(#starPanel)" stroke="#38bdf8" stroke-width="0.9"/>
+                            <polygon points="-2,34 12,30 18,42 6,48" fill="url(#starPanel)" stroke="#38bdf8" stroke-width="0.9"/>
+                            <polygon points="82,94 74,78 62,82 68,98" fill="url(#starPanel)" stroke="#d4fc24" stroke-width="0.9"/>
+                            <polygon points="18,94 26,78 38,82 32,98" fill="url(#starPanel)" stroke="#d4fc24" stroke-width="0.9"/>
+                        </svg>
+                        <div class="ball-lighting"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- TOP NAVBAR -->
     <header class="sticky top-0 z-40 bg-[#15171e]/95 backdrop-blur border-b border-white/5">
@@ -53,7 +206,7 @@
     </header>
 
     <!-- HERO BANNER -->
-    <section class="relative overflow-hidden bg-[#0e1015] border-b border-white/5 py-7 px-4">
+    <section class="relative z-10 overflow-hidden bg-[#0e1015]/80 backdrop-blur-sm border-b border-white/5 py-7 px-4">
         <div class="pointer-events-none absolute -left-12 -top-6 w-56 h-32 bg-ef-lime/80 -skew-x-12 rotate-6 rounded-2xl"></div>
         <div class="pointer-events-none absolute -right-12 -bottom-8 w-80 h-32 bg-ef-lime -skew-x-12 -rotate-3 rounded-2xl"></div>
         <div class="relative z-10 max-w-2xl mx-auto flex items-center gap-4">
@@ -66,7 +219,7 @@
     </section>
 
     <!-- MAIN CONTENT -->
-    <main class="max-w-7xl mx-auto px-4 py-8 space-y-10">
+    <main class="ef-content-layer max-w-7xl mx-auto px-4 py-8 space-y-10">
 
         <!-- SECTION: LATEST PLAYERS -->
         <section id="playersSection" class="space-y-4">
@@ -96,7 +249,7 @@
 
         <!-- DANH SÁCH QUẢ BÓNG VÀNG -->
         <section id="ballonDorSection">
-            <fieldset class="bg-ef-surface border border-ef-lime/40 rounded-2xl p-5 sm:p-6 shadow-xl">
+            <fieldset class="bg-ef-surface/85 backdrop-blur-md border border-ef-lime/40 rounded-2xl p-5 sm:p-6 shadow-xl">
                 <legend class="px-3 py-1 bg-ef-panel border border-ef-lime/50 rounded-full text-sm sm:text-base font-bold text-ef-lime tracking-wide">
                     <i class="fa-solid fa-trophy mr-1.5"></i> Danh Sách Quả Bóng Vàng (2000 – Nay)
                 </legend>
@@ -243,7 +396,7 @@
                 <span class="text-xs text-slate-400">Autoplay • Muted</span>
             </div>
 
-            <div class="bg-ef-surface border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl overflow-hidden">
+            <div class="bg-ef-surface/85 backdrop-blur-md border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl overflow-hidden">
                 <video
                     class="w-full max-h-[500px] rounded-xl bg-black object-cover"
                     autoplay
@@ -258,7 +411,7 @@
         </section>
 
         <!-- BẢNG BÀN THẮNG MESSI NĂM 2012 -->
-        <section id="messi2012Section" class="bg-ef-surface border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+        <section id="messi2012Section" class="bg-ef-surface/85 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-base sm:text-lg">
                     Thống Kê Bàn Thắng Của Lionel Messi Năm 2012 <span class="text-ef-lime">(Kỷ Lục 91 Bàn)</span>
@@ -327,7 +480,7 @@
         </section>
 
         <!-- BẢNG PHÂN CÔNG NHIỆM VỤ -->
-        <section id="teamAssignmentSection" class="bg-ef-surface border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+        <section id="teamAssignmentSection" class="bg-ef-surface/85 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
                 <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-lg sm:text-xl text-white">
                     Bảng Phân Công Nhiệm Vụ Nhóm 8 <span class="text-ef-lime">(Lớp 12A10)</span>
@@ -411,11 +564,49 @@
             </div>
         </section>
 
+
+        <!-- IFRAME BÁO THỂ THAO (DÙNG TRANG TRUNG GIAN RSS LIVE - KHÔNG BỊ CHẶN X-FRAME-OPTIONS) -->
+        <section id="sportsNewsSection" class="bg-ef-surface/90 backdrop-blur-md border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                <div>
+                    <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-lg sm:text-xl text-white">
+                        Tin Tức <span class="text-ef-lime">Bóng Đá &amp; Thể Thao</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Đọc trực tiếp tin thể thao mới nhất ngay trong khung iframe</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <button type="button" onclick="document.getElementById('sportsNewsFrame').src='sports_news.html?source=vnexpress'; document.getElementById('sportsNewsExternal').href='https://vnexpress.net/the-thao';" class="px-3 py-1.5 rounded-lg bg-ef-panel hover:bg-ef-lime hover:text-black border border-white/10 font-semibold transition cursor-pointer">
+                        VnExpress
+                    </button>
+                    <button type="button" onclick="document.getElementById('sportsNewsFrame').src='sports_news.html?source=tuoitre'; document.getElementById('sportsNewsExternal').href='https://tuoitre.vn/the-thao.htm';" class="px-3 py-1.5 rounded-lg bg-ef-panel hover:bg-ef-lime hover:text-black border border-white/10 font-semibold transition cursor-pointer">
+                        Tuổi Trẻ
+                    </button>
+                    <button type="button" onclick="document.getElementById('sportsNewsFrame').src='sports_news.html?source=dantri'; document.getElementById('sportsNewsExternal').href='https://dantri.com.vn/the-thao.htm';" class="px-3 py-1.5 rounded-lg bg-ef-panel hover:bg-ef-lime hover:text-black border border-white/10 font-semibold transition cursor-pointer">
+                        Dân Trí
+                    </button>
+                    <a id="sportsNewsExternal" href="https://vnexpress.net/the-thao" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-ef-lime hover:bg-ef-limeHover text-black font-bold transition inline-flex items-center gap-1.5">
+                        Mở báo gốc <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#101218]">
+                <iframe
+                    id="sportsNewsFrame"
+                    src="sports_news.html?source=vnexpress"
+                    title="Tin tức bóng đá và thể thao"
+                    loading="lazy"
+                    class="w-full h-[560px] sm:h-[640px] bg-[#101218] border-0">
+                </iframe>
+            </div>
+        </section>
+
     </main>
 
     <!-- MODAL CHI TIẾT -->
     <div id="mainModal" onclick="if(event.target===this) closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-4xl max-h-[90vh] bg-ef-surface border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="w-full max-w-4xl max-h-[90vh] bg-ef-surface/85 backdrop-blur-md border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-3 bg-ef-panel border-b border-white/10">
                 <div class="flex items-center gap-2.5">
                     <span id="modalBadge" class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-ef-lime text-black">BIG TIME</span>
@@ -429,7 +620,7 @@
 
     <!-- SUB-MODAL -->
     <div id="subModal" onclick="if(event.target===this) closeSubModal()" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 bg-black/85">
-        <div class="w-full max-w-md max-h-[85vh] bg-ef-surface border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="w-full max-w-md max-h-[85vh] bg-ef-surface/85 backdrop-blur-md border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
                 <h4 id="subModalTitle" class="font-bold text-sm">Select Booster</h4>
                 <button type="button" onclick="closeSubModal()" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
@@ -440,7 +631,7 @@
 
     <!-- AUTH MODAL -->
     <div id="authModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-sm bg-ef-surface border border-white/10 rounded-2xl p-6 shadow-2xl space-y-5 relative">
+        <div class="w-full max-w-sm bg-ef-surface/85 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-2xl space-y-5 relative">
             <button type="button" id="closeAuthModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
