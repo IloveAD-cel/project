@@ -14,7 +14,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "demo-api-key", // Thay bằng Firebase API Key thật nếu muốn dùng tính năng Đăng nhập/Đăng ký
+  apiKey: ,
   authDomain: "efhub-4fb3e.firebaseapp.com",
   projectId: "efhub-4fb3e",
   storageBucket: "efhub-4fb3e.firebasestorage.app",
@@ -23,338 +23,15 @@ const firebaseConfig = {
   measurementId: "G-BDS3ZTE25J"
 };
 
-let app = null;
-let auth = null;
-let db = null;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-try {
-  app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-} catch (err) {
-  console.warn("Firebase init skipped:", err);
-}
-
-let currentLang = localStorage.getItem('efhub_lang') || 'en';
 let state = { search: '', pos: 'ALL', card: 'ALL', showAll: false, player: null, level: 1, b1: null, b2: null, posTokens: [], pts: {} };
 let currentAuthMode = 'signup';
 let currentUser = null;
 let currentUserProfile = null;
-let activeManagerId = null;
 const CATS = ['shooting', 'passing', 'dribbling', 'dexterity', 'lowerBody', 'aerial', 'defending', 'gk1', 'gk2', 'gk3'];
-
-const I18N = {
-    en: {
-        nav_players: "Players",
-        nav_managers: "Managers",
-        nav_team: "Team",
-        search_placeholder: "Search players, clubs, styles...",
-        pos_label: "POS",
-        card_label: "CARD",
-        all_option: "ALL",
-        show_less: "Show less",
-        see_all_players: "See all new players",
-        no_players_found: "No players found.",
-        height: "Height",
-        weight: "Weight",
-        age: "Age",
-        foot: "Foot",
-        foot_left: "Left",
-        foot_right: "Right",
-        condition: "Condition",
-        booster_1: "Booster 1",
-        booster_2: "Booster 2",
-        pos_boosters: "Position Boosters",
-        pts: "Pts",
-        auto_btn: "Auto",
-        reset_btn: "Reset",
-        not_enough_pts: "Not enough points!",
-        select_booster_slot: "Select Booster (Slot {slot})",
-        remove_booster: "Remove Booster",
-        full_boosted: "Full (Boosted)",
-        secondary_pos: "Secondary",
-        no_sec_pos: "No secondary positions available.",
-        max_pos_tokens: "Max 2 Position tokens!",
-        manager_badge: "MANAGER",
-        club_label: "Club",
-        booster_label: "Booster",
-        sign_in: "Sign In",
-        sign_up: "Sign Up",
-        sign_out: "Sign Out",
-        signup_subtitle: "Create a cloud account to sync your builds",
-        create_account: "Create Account",
-        already_have_account: "Already have an account?",
-        signin_subtitle: "Sign in with your email to access cloud squads",
-        dont_have_account: "Don't have an account?",
-        signing_in: "Signing...",
-        toast_fill_fields: "Please enter both Email and Password!",
-        toast_firebase_missing: "Firebase API key is not configured.",
-        toast_signup_success: "Registration successful! Welcome {name}",
-        toast_signin_success: "Signed in successfully! Welcome {name}",
-        toast_signout_success: "Signed out.",
-        toast_error: "Error: {msg}",
-        toast_signout_error: "Sign out error: {msg}",
-        cats: {
-            shooting: "Shooting",
-            passing: "Passing",
-            dribbling: "Dribbling",
-            dexterity: "Dexterity",
-            lowerBody: "Lower Body",
-            aerial: "Aerial",
-            defending: "Defending",
-            gk1: "GK 1",
-            gk2: "GK 2",
-            gk3: "GK 3"
-        },
-        groups: {
-            Attacking: "Attacking",
-            Physical: "Physical",
-            "Def & GK": "Def & GK"
-        },
-        tactics: {
-            Possession: "Possession Game",
-            QuickCounter: "Quick Counter",
-            LongBallCounter: "Long Ball Counter",
-            OutWide: "Out Wide",
-            LongBall: "Long Ball"
-        },
-        stats: {
-            attackingAwareness: "Attacking Awareness",
-            ballControl: "Ball Control",
-            dribbling: "Dribbling",
-            tightPossession: "Tight Possession",
-            lowPass: "Low Pass",
-            loftedPass: "Lofted Pass",
-            finishing: "Finishing",
-            heading: "Heading",
-            placeKicking: "Place Kicking",
-            curl: "Curl",
-            speed: "Speed",
-            acceleration: "Acceleration",
-            kickingPower: "Kicking Power",
-            jump: "Jump",
-            physicalContact: "Physical Contact",
-            balance: "Balance",
-            stamina: "Stamina",
-            defensiveAwareness: "Defensive Awareness",
-            tackling: "Tackling",
-            aggression: "Aggression",
-            defensiveEngagement: "Defensive Engagement",
-            gkAwareness: "GK Awareness",
-            gkCatching: "GK Catching",
-            gkParrying: "GK Parrying",
-            gkReflexes: "GK Reflexes",
-            gkReach: "GK Reach"
-        }
-    },
-    vi: {
-        nav_players: "Cầu thủ",
-        nav_managers: "HLV",
-        nav_team: "Đội hình",
-        search_placeholder: "Tìm cầu thủ, CLB, lối chơi...",
-        pos_label: "VỊ TRÍ",
-        card_label: "THẺ",
-        all_option: "TẤT CẢ",
-        show_less: "Thu gọn",
-        see_all_players: "Xem tất cả cầu thủ mới",
-        no_players_found: "Không tìm thấy cầu thủ nào.",
-        height: "Chiều cao",
-        weight: "Cân nặng",
-        age: "Tuổi",
-        foot: "Chân thuận",
-        foot_left: "Trái",
-        foot_right: "Phải",
-        condition: "Phong độ",
-        booster_1: "Booster 1",
-        booster_2: "Booster 2",
-        pos_boosters: "Thẻ vị trí",
-        pts: "Điểm",
-        auto_btn: "Tự động",
-        reset_btn: "Đặt lại",
-        not_enough_pts: "Không đủ điểm nâng cấp!",
-        select_booster_slot: "Chọn Booster (Ô {slot})",
-        remove_booster: "Gỡ Booster",
-        full_boosted: "Tối đa (Đã kích hoạt)",
-        secondary_pos: "Vị trí phụ",
-        no_sec_pos: "Không có vị trí phụ khả dụng.",
-        max_pos_tokens: "Tối đa 2 thẻ vị trí!",
-        manager_badge: "HLV",
-        club_label: "CLB",
-        booster_label: "Hiệu ứng",
-        sign_in: "Đăng nhập",
-        sign_up: "Đăng ký",
-        sign_out: "Đăng xuất",
-        signup_subtitle: "Tạo tài khoản đám mây để đồng bộ đội hình",
-        create_account: "Tạo tài khoản",
-        already_have_account: "Đã có tài khoản?",
-        signin_subtitle: "Đăng nhập bằng email để truy cập đội hình",
-        dont_have_account: "Chưa có tài khoản?",
-        signing_in: "Đang xử lý...",
-        toast_fill_fields: "Vui lòng nhập đầy đủ Email và Password!",
-        toast_firebase_missing: "Chưa cấu hình Firebase API Key thật.",
-        toast_signup_success: "Đăng ký thành công! Xin chào {name}",
-        toast_signin_success: "Đăng nhập thành công! Xin chào {name}",
-        toast_signout_success: "Đã đăng xuất.",
-        toast_error: "Lỗi: {msg}",
-        toast_signout_error: "Lỗi đăng xuất: {msg}",
-        cats: {
-            shooting: "Dứt điểm",
-            passing: "Chuyền bóng",
-            dribbling: "Rê bóng",
-            dexterity: "Khéo léo",
-            lowerBody: "Thân dưới",
-            aerial: "Không chiến",
-            defending: "Phòng ngự",
-            gk1: "Thủ môn 1",
-            gk2: "Thủ môn 2",
-            gk3: "Thủ môn 3"
-        },
-        groups: {
-            Attacking: "Tấn công",
-            Physical: "Thể chất",
-            "Def & GK": "Phòng ngự & Thủ môn"
-        },
-        tactics: {
-            Possession: "Kiểm soát bóng",
-            QuickCounter: "Phản công nhanh",
-            LongBallCounter: "Phản công bóng dài",
-            OutWide: "Tấn công biên",
-            LongBall: "Bóng dài"
-        },
-        stats: {
-            attackingAwareness: "Nhận thức tấn công",
-            ballControl: "Kiểm soát bóng",
-            dribbling: "Rê bóng",
-            tightPossession: "Giữ bóng chặt",
-            lowPass: "Chuyền sệt",
-            loftedPass: "Chuyền bổng",
-            finishing: "Dứt điểm",
-            heading: "Đánh đầu",
-            placeKicking: "Đá phạt",
-            curl: "Sút xoáy",
-            speed: "Tốc độ",
-            acceleration: "Tăng tốc",
-            kickingPower: "Lực sút",
-            jump: "Bật nhảy",
-            physicalContact: "Tì đè",
-            balance: "Thăng bằng",
-            stamina: "Thể lực",
-            defensiveAwareness: "Nhận thức phòng ngự",
-            tackling: "Tắc bóng",
-            aggression: "Quyết liệt",
-            defensiveEngagement: "Tham gia phòng ngự",
-            gkAwareness: "Phán đoán TM",
-            gkCatching: "Bắt bóng TM",
-            gkParrying: "Đẩy bóng TM",
-            gkReflexes: "Phản xạ TM",
-            gkReach: "Sải tay TM"
-        }
-    }
-};
-
-function t(key, vars = {}) {
-    const dict = I18N[currentLang] || I18N.en;
-    let str = dict[key] ?? I18N.en[key] ?? key;
-    Object.entries(vars).forEach(([k, v]) => {
-        str = str.replace(`{${k}}`, v);
-    });
-    return str;
-}
-
-function getStatLabel(statKey) {
-    return (I18N[currentLang]?.stats?.[statKey])
-        || statKey.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-}
-
-function injectLanguageSwitcher() {
-    if (document.getElementById('langSwitcherBox')) return;
-    const box = document.createElement('div');
-    box.id = 'langSwitcherBox';
-    box.className = 'flex items-center gap-1 bg-ef-bg p-1 rounded-full border border-white/10 shrink-0';
-    box.innerHTML = `
-        <button type="button" id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition cursor-pointer">EN</button>
-        <button type="button" id="btn-vi" onclick="setLanguage('vi')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition cursor-pointer">VI</button>
-    `;
-
-    const authNav = document.getElementById('authNavContainer');
-    if (authNav && authNav.parentNode) {
-        authNav.parentNode.insertBefore(box, authNav);
-    } else if (document.body) {
-        box.className = 'fixed bottom-4 right-4 z-50 flex items-center gap-1 bg-black/80 backdrop-blur p-1 rounded-full border border-white/15 shadow-lg';
-        document.body.appendChild(box);
-    }
-}
-
-function applyStaticTranslations() {
-    document.documentElement.lang = currentLang;
-    injectLanguageSwitcher();
-
-    const navMap = {
-        navPlayersBtn: 'nav_players',
-        navManagersBtn: 'nav_managers',
-        navTeamBtn: 'nav_team'
-    };
-    Object.entries(navMap).forEach(([id, key]) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = t(key);
-    });
-
-    ['topSearch', 'heroSearch'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.setAttribute('placeholder', t('search_placeholder'));
-    });
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const translated = t(key);
-        if (translated && translated !== key) el.textContent = translated;
-    });
-
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        const translated = t(key);
-        if (translated && translated !== key) el.setAttribute('placeholder', translated);
-    });
-
-    const btnVi = document.getElementById('btn-vi');
-    const btnEn = document.getElementById('btn-en');
-    if (btnVi && btnEn) {
-        btnVi.className = currentLang === 'vi'
-            ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-ef-lime text-black transition cursor-pointer'
-            : 'px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-300 hover:text-white transition cursor-pointer';
-        btnEn.className = currentLang === 'en'
-            ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-ef-lime text-black transition cursor-pointer'
-            : 'px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-300 hover:text-white transition cursor-pointer';
-    }
-}
-
-function setLanguage(lang) {
-    if (!I18N[lang]) return;
-    currentLang = lang;
-    localStorage.setItem('efhub_lang', lang);
-
-    applyStaticTranslations();
-    renderFilters();
-    renderPlayers();
-    renderManagers();
-    updateAuthUI();
-
-    if (state.player) renderPlayerModal();
-
-    const mainModal = document.getElementById('mainModal');
-    if (mainModal && !mainModal.classList.contains('hidden') && activeManagerId) {
-        openManager(activeManagerId);
-    }
-
-    const authModal = document.getElementById('authModal');
-    if (authModal && !authModal.classList.contains('hidden')) {
-        openAuthModal(currentAuthMode, true);
-    }
-}
-
-function toggleLanguage() {
-    setLanguage(currentLang === 'en' ? 'vi' : 'en');
-}
 
 const BOOSTERS = [
     { id: 'strikers_instinct', name: "Striker's Instinct +1", stats: { attackingAwareness: 1, ballControl: 1, dribbling: 1, finishing: 1 } },
@@ -403,15 +80,10 @@ const PLAYERS = [
 ].map(p => ({ ...p, baseStats: buildStats(p.arch, p.boost) }));
 
 const MANAGERS = [
-    { id: 1, name: "Pep Guardiola", image: "pep.png", club: "Manchester B", booster: "+1 Tight Possession", boosterVi: "+1 Giữ bóng chặt", desc: "Increases Tight Possession by +1 for all players.", descVi: "Tăng +1 chỉ số Giữ bóng chặt cho toàn bộ cầu thủ.", style: "Possession Game", prof: { Possession: 88, QuickCounter: 74, LongBallCounter: 55, OutWide: 76, LongBall: 48 } },
-    { id: 2, name: "Xabi Alonso", image: "alonso.png", club: "Leverkusen", booster: "+1 Acceleration", boosterVi: "+1 Tăng tốc", desc: "Increases Acceleration by +1 for all players.", descVi: "Tăng +1 chỉ số Tăng tốc cho toàn bộ cầu thủ.", style: "Quick Counter", prof: { Possession: 80, QuickCounter: 88, LongBallCounter: 72, OutWide: 78, LongBall: 54 } },
-    { id: 3, name: "Carlo Ancelotti", image: "ancelotti.png", club: "Madrid Chamartin", booster: "+1 Ball Control", boosterVi: "+1 Kiểm soát bóng", desc: "Increases Ball Control by +1 for all players.", descVi: "Tăng +1 chỉ số Kiểm soát bóng cho toàn bộ cầu thủ.", style: "Long Ball Counter", prof: { Possession: 82, QuickCounter: 87, LongBallCounter: 88, OutWide: 75, LongBall: 65 } }
+    { id: 1, name: "Pep Guardiola", image: "pep.png", club: "Manchester B", booster: "+1 Tight Possession", desc: "Increases Tight Possession by +1 for all players.", style: "Possession Game", prof: { Possession: 88, QuickCounter: 74, LongBallCounter: 55, OutWide: 76, LongBall: 48 } },
+    { id: 2, name: "Xabi Alonso", image: "alonso.png", club: "Leverkusen", booster: "+1 Acceleration", desc: "Increases Acceleration by +1 for all players.", style: "Quick Counter", prof: { Possession: 80, QuickCounter: 88, LongBallCounter: 72, OutWide: 78, LongBall: 54 } },
+    { id: 3, name: "Carlo Ancelotti", image: "ancelotti.png", club: "Madrid Chamartin", booster: "+1 Ball Control", desc: "Increases Ball Control by +1 for all players.", style: "Long Ball Counter", prof: { Possession: 82, QuickCounter: 87, LongBallCounter: 88, OutWide: 75, LongBall: 65 } }
 ];
-
-function onFilterChange(type, value) {
-    state[type] = value;
-    renderPlayers();
-}
 
 function renderFilters() {
     const filterBars = document.getElementById('filterBars');
@@ -420,11 +92,11 @@ function renderFilters() {
     const positions = ['ALL', 'CF', 'SS', 'RWF', 'LWF', 'AMF', 'CMF', 'DMF', 'CB', 'LB', 'GK'];
     const cards = ['ALL', 'BigTime', 'Epic', 'Legend', 'ShowTime', 'Trending'];
     filterBars.innerHTML = `
-        <select onchange="onFilterChange('pos', this.value)" class="bg-ef-surface border border-white/10 rounded-lg px-2.5 py-1.5 text-xs outline-none">
-            ${positions.map(p => `<option value="${p}" ${state.pos===p?'selected':''}>${t('pos_label')}: ${p === 'ALL' ? t('all_option') : p}</option>`).join('')}
+        <select onchange="state.pos=this.value; renderPlayers()" class="bg-ef-surface border border-white/10 rounded-lg px-2.5 py-1.5 text-xs outline-none">
+            ${positions.map(p => `<option value="${p}" ${state.pos===p?'selected':''}>POS: ${p}</option>`).join('')}
         </select>
-        <select onchange="onFilterChange('card', this.value)" class="bg-ef-surface border border-white/10 rounded-lg px-2.5 py-1.5 text-xs outline-none">
-            ${cards.map(c => `<option value="${c}" ${state.card===c?'selected':''}>${t('card_label')}: ${c === 'ALL' ? t('all_option') : c}</option>`).join('')}
+        <select onchange="state.card=this.value; renderPlayers()" class="bg-ef-surface border border-white/10 rounded-lg px-2.5 py-1.5 text-xs outline-none">
+            ${cards.map(c => `<option value="${c}" ${state.card===c?'selected':''}>CARD: ${c}</option>`).join('')}
         </select>
     `;
 }
@@ -441,35 +113,35 @@ function renderPlayers() {
     const btn = document.getElementById('toggleAllBtn');
     if (btn) {
         btn.style.display = isFiltering ? 'none' : 'inline-block';
-        btn.innerHTML = state.showAll
-            ? `${t('show_less')} <i class="fa-solid fa-arrow-up ml-1"></i>`
-            : `${t('see_all_players')} (${list.length}) <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        btn.innerHTML = state.showAll ? 'Show less <i class="fa-solid fa-arrow-up ml-1"></i>' : `See all new players (${list.length}) <i class="fa-solid fa-arrow-right ml-1"></i>`;
     }
 
     const grid = document.getElementById('playersGrid');
     if (grid) {
         grid.innerHTML = displayed.length ? displayed.map(p => `
-            <div onclick="openPlayer(${p.id})" class="ef-card ${p.theme} rounded-xl p-2.5 cursor-pointer aspect-[3/4.2] flex flex-col justify-between select-none">
-                <img src="${p.image}" onerror="this.classList.add('hidden')" class="portrait-mask absolute inset-0 w-full h-full">
-                <div class="relative z-10 flex justify-between items-start">
-                    <div class="bg-black/60 backdrop-blur-sm px-1.5 py-1 rounded leading-none">
-                        <div class="font-display font-extrabold text-2xl">${p.baseOvr}</div>
-                        <div class="font-display font-bold text-xs text-amber-300">${p.pos}</div>
-                    </div>
-                    <div class="flex flex-col items-end gap-1">
-                        <span class="text-[10px] font-black bg-black/70 text-ef-lime px-1.5 py-0.5 rounded border border-white/10">MAX ${p.maxOvr}</span>
-                        <span class="text-[9px] font-bold bg-black/75 text-amber-200 px-1.5 py-0.5 rounded border border-white/10">${p.eraDate}</span>
-                    </div>
-                </div>
-                <div class="relative z-10 bg-gradient-to-t from-black/95 via-black/80 to-transparent -mx-2.5 -mb-2.5 p-2.5 pt-6 text-center">
-                    <div class="font-bold text-xs truncate">${p.name}</div>
-                    <div class="flex justify-center gap-1 mt-1">
-                        <span class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-400 text-[9px] flex items-center justify-center text-emerald-300"><i class="fa-solid fa-bolt"></i></span>
-                        <span class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-400 text-[9px] flex items-center justify-center text-emerald-300"><i class="fa-solid fa-plus"></i></span>
-                    </div>
-                </div>
+    <div onclick="openPlayer(${p.id})" class="ef-card ${p.theme} rounded-xl p-2.5 cursor-pointer aspect-[3/4] flex flex-col justify-between select-none shadow-md">
+        <img src="${p.image}" alt="${p.name}" onerror="this.classList.add('hidden')" class="portrait-mask absolute inset-0 w-full h-full">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/85"></div>
+        <div class="relative z-10 flex justify-between items-start gap-1">
+            <div class="bg-black/75 backdrop-blur-sm px-2 py-1 rounded-lg leading-none border border-white/10">
+                <div class="font-display font-extrabold text-2xl text-white">${p.baseOvr}</div>
+                <div class="font-display font-bold text-xs text-amber-300 mt-0.5">${p.pos}</div>
             </div>
-        `).join('') : `<p class="col-span-full text-center text-slate-400 py-8 text-sm">${t('no_players_found')}</p>`;
+            <div class="flex flex-col items-end gap-1">
+                <span class="text-[10px] font-black bg-black/80 text-ef-lime px-1.5 py-0.5 rounded border border-ef-lime/30">MAX ${p.maxOvr}</span>
+                <span class="text-[9px] font-bold bg-black/80 text-amber-200 px-1.5 py-0.5 rounded border border-white/10">${p.eraDate}</span>
+            </div>
+        </div>
+        <div class="relative z-10 pt-4 text-center">
+            <div class="font-bold text-xs sm:text-sm text-white truncate drop-shadow">${p.name}</div>
+            <div class="text-[10px] text-slate-300/90 truncate">${p.style}</div>
+            <div class="flex justify-center gap-1.5 mt-1.5">
+                <span class="w-4 h-4 rounded-full bg-black/70 border border-emerald-400/80 text-[8px] flex items-center justify-center text-emerald-300"><i class="fa-solid fa-bolt"></i></span>
+                <span class="w-4 h-4 rounded-full bg-black/70 border border-ef-lime/80 text-[8px] flex items-center justify-center text-ef-lime"><i class="fa-solid fa-plus"></i></span>
+            </div>
+        </div>
+    </div>
+`).join('') : `<p class="col-span-full text-center text-slate-400 py-8 text-sm">No players found.</p>`;
     }
 }
 
@@ -532,7 +204,7 @@ function calcStats() {
 }
 
 function resetAll() {
-    window.location.href = `index.html`;
+    window.location.href = `index.html`;   
 }
 
 function switchNavTab(tab) {
@@ -590,19 +262,13 @@ function getActiveBoosterStatBonuses() {
 
 function renderPlayerModal() {
     const p = state.player, { s, ovr } = calcStats(), avail = getAvailPts(), used = getUsedPts();
-    const catLabels = I18N[currentLang]?.cats || I18N.en.cats;
-    const groupLabels = I18N[currentLang]?.groups || I18N.en.groups;
-    const footLabel = p.foot === 'Left' ? t('foot_left') : p.foot === 'Right' ? t('foot_right') : p.foot;
-
     const posCell = (code) => {
         const isFull = p.fullPos.includes(code) || state.posTokens.includes(code), isSec = p.secPos.includes(code);
         const r = code === p.pos ? ovr : isFull ? ovr - 1 : isSec ? ovr - 4 : (p.pos === 'GK' || code === 'GK' ? 48 : ovr - 14);
         const cls = isFull ? 'bg-emerald-400 text-black font-extrabold' : isSec ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40' : 'bg-white/5 text-slate-500';
         return `<div onclick="openPosModal()" class="${cls} rounded py-1 text-center cursor-pointer"><div class="text-[9px]">${code}</div><div class="font-display text-sm leading-none">${r}</div></div>`;
     };
-    const cats = p.pos === 'GK'
-        ? [['gk1', catLabels.gk1], ['gk2', catLabels.gk2], ['gk3', catLabels.gk3], ['aerial', catLabels.aerial]]
-        : [['shooting', catLabels.shooting], ['passing', catLabels.passing], ['dribbling', catLabels.dribbling], ['dexterity', catLabels.dexterity], ['lowerBody', catLabels.lowerBody], ['aerial', catLabels.aerial], ['defending', catLabels.defending]];
+    const cats = p.pos === 'GK' ? [['gk1','GK 1'],['gk2','GK 2'],['gk3','GK 3'],['aerial','Aerial']] : [['shooting','Shooting'],['passing','Passing'],['dribbling','Dribbling'],['dexterity','Dexterity'],['lowerBody','Lower Body'],['aerial','Aerial'],['defending','Defending']];
     const boosterBonuses = getActiveBoosterStatBonuses();
     const groups = [
         ['Attacking', ['attackingAwareness','ballControl','dribbling','tightPossession','lowPass','loftedPass','finishing','heading','placeKicking','curl']],
@@ -653,30 +319,30 @@ function renderPlayerModal() {
                         </div>
                         <div class="col-span-3 flex flex-col justify-between gap-1">
                             <div class="bg-ef-bg border border-white/10 rounded-lg py-1 px-1.5 text-center">
-                                <div class="text-[9px] text-slate-400 leading-tight">${t('height')}</div>
+                                <div class="text-[9px] text-slate-400 leading-tight">Height</div>
                                 <div class="text-[11px] font-bold text-white leading-tight">${p.height}cm</div>
                             </div>
                             <div class="bg-ef-bg border border-white/10 rounded-lg py-1 px-1.5 text-center">
-                                <div class="text-[9px] text-slate-400 leading-tight">${t('weight')}</div>
+                                <div class="text-[9px] text-slate-400 leading-tight">Weight</div>
                                 <div class="text-[11px] font-bold text-white leading-tight">${p.weight || 75}kg</div>
                             </div>
                             <div class="bg-ef-bg border border-white/10 rounded-lg py-1 px-1.5 text-center">
-                                <div class="text-[9px] text-slate-400 leading-tight">${t('age')}</div>
+                                <div class="text-[9px] text-slate-400 leading-tight">Age</div>
                                 <div class="text-[11px] font-bold text-white leading-tight">${p.age}</div>
                             </div>
                             <div class="bg-ef-bg border border-white/10 rounded-lg py-1 px-1.5 text-center">
-                                <div class="text-[9px] text-slate-400 leading-tight">${t('foot')}</div>
-                                <div class="text-[11px] font-bold text-white leading-tight">${footLabel}</div>
+                                <div class="text-[9px] text-slate-400 leading-tight">Foot</div>
+                                <div class="text-[11px] font-bold text-white leading-tight">${p.foot}</div>
                             </div>
                             <div class="bg-ef-bg border border-white/10 rounded-lg py-1 px-1.5 text-center">
-                                <div class="text-[9px] text-slate-400 leading-tight">${t('condition')}</div>
+                                <div class="text-[9px] text-slate-400 leading-tight">Condition</div>
                                 <div class="text-[11px] font-extrabold ${p.condition === 'A' ? 'text-emerald-400' : 'text-ef-lime'} leading-tight">${p.condition || 'B'}</div>
                             </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 pt-1">
                         <button onclick="openBoosterPicker(1)" class="flex-1 min-w-0 bg-ef-bg hover:bg-white/5 border border-white/10 hover:border-cyan-400 px-2.5 py-2 rounded-xl flex items-center justify-between gap-1 transition">
-                            <span class="text-[11px] font-bold text-cyan-400 truncate">${state.b1 ? state.b1.name : t('booster_1')}</span>
+                            <span class="text-[11px] font-bold text-cyan-400 truncate">${state.b1 ? state.b1.name : 'Booster 1'}</span>
                             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 shrink-0"></i>
                         </button>
                         <div class="flex items-center gap-1 shrink-0 px-1">
@@ -684,7 +350,7 @@ function renderPlayerModal() {
                             <span class="w-6 h-6 rounded-lg ${state.b2 ? 'bg-ef-lime/20 border-ef-lime text-ef-lime' : 'bg-ef-bg border-white/10 text-slate-600'} border flex items-center justify-center text-xs"><i class="fa-solid fa-hexagon-nodes"></i></span>
                         </div>
                         <button onclick="openBoosterPicker(2)" class="flex-1 min-w-0 bg-ef-bg hover:bg-white/5 border border-white/10 hover:border-ef-lime px-2.5 py-2 rounded-xl flex items-center justify-between gap-1 transition">
-                            <span class="text-[11px] font-bold ${state.b2 ? 'text-ef-lime' : 'text-slate-400'} truncate">${state.b2 ? state.b2.name : t('booster_2')}</span>
+                            <span class="text-[11px] font-bold ${state.b2 ? 'text-ef-lime' : 'text-slate-400'} truncate">${state.b2 ? state.b2.name : 'Booster 2'}</span>
                             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 shrink-0"></i>
                         </button>
                     </div>
@@ -695,18 +361,18 @@ function renderPlayerModal() {
                         ${posCell('LMF')} <div class="space-y-1">${posCell('AMF')}${posCell('CMF')}${posCell('DMF')}</div> ${posCell('RMF')}
                         ${posCell('LB')}  <div class="space-y-1">${posCell('CB')}${posCell('GK')}</div> ${posCell('RB')}
                     </div>
-                    <button onclick="openPosModal()" class="w-full py-1.5 rounded bg-white/5 hover:bg-white/10 text-xs font-semibold text-ef-lime">${t('pos_boosters')} (${state.posTokens.length}/2)</button>
+                    <button onclick="openPosModal()" class="w-full py-1.5 rounded bg-white/5 hover:bg-white/10 text-xs font-semibold text-ef-lime">Position Boosters (${state.posTokens.length}/2)</button>
                 </div>
                 <div class="md:col-span-3 bg-ef-bg p-3 rounded-xl border border-white/5 flex flex-col justify-between space-y-2">
                     <div>
                         <div class="flex justify-between text-xs font-bold mb-1">
                             <span id="lvlText" class="text-ef-lime">Lv.${state.level}/${p.maxLvl}</span>
-                            <span>${t('pts')}: <b id="ptsText" class="text-ef-lime">${avail - used}</b>/${avail}</span>
+                            <span>Pts: <b id="ptsText" class="text-ef-lime">${avail - used}</b>/${avail}</span>
                         </div>
                         <input type="range" min="1" max="${p.maxLvl}" value="${state.level}" oninput="handleLevelSliderInput(this.value)" onchange="renderPlayerModal()" class="ef-slider">
                         <div class="flex gap-1.5 mt-2">
-                            <button onclick="autoAllocate(); renderPlayerModal()" class="flex-1 py-1 rounded bg-ef-lime text-black font-bold text-[11px]">${t('auto_btn')}</button>
-                            <button onclick="resetPts(); renderPlayerModal()" class="flex-1 py-1 rounded bg-white/10 text-[11px]">${t('reset_btn')}</button>
+                            <button onclick="autoAllocate(); renderPlayerModal()" class="flex-1 py-1 rounded bg-ef-lime text-black font-bold text-[11px]">Auto</button>
+                            <button onclick="resetPts(); renderPlayerModal()" class="flex-1 py-1 rounded bg-white/10 text-[11px]">Reset</button>
                         </div>
                     </div>
                     <div class="space-y-1">
@@ -717,12 +383,12 @@ function renderPlayerModal() {
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 ${groups.map(([title, keys]) => `
                     <div class="bg-ef-bg p-3 rounded-xl border border-white/5">
-                        <h4 class="font-display font-bold text-sm text-ef-lime uppercase border-b border-white/10 pb-1.5 mb-2">${groupLabels[title] || title}</h4>
+                        <h4 class="font-display font-bold text-sm text-ef-lime uppercase border-b border-white/10 pb-1.5 mb-2">${title}</h4>
                         ${keys.map(k => {
                             const v = s[k];
                             const bVal = boosterBonuses[k] || 0;
                             const cls = v >= 90 ? 'stat-90' : v >= 80 ? 'stat-80' : v >= 70 ? 'stat-70' : 'stat-low';
-                            const label = getStatLabel(k);
+                            const label = k.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
                             return `
                                 <div class="flex justify-between items-center text-xs py-0.5">
                                     <span class="text-slate-400">${label}</span>
@@ -760,35 +426,28 @@ function handleLevelSliderInput(val) {
 }
 
 function changeLevel(val) { state.level = +val; while (getUsedPts() > getAvailPts()) { const k = CATS.find(c => state.pts[c] > 0); if (k) state.pts[k]--; else break; } renderPlayerModal(); }
-function stepPt(cat, delta) { if (delta > 0) { if (state.pts[cat] >= 12 || getUsedPts() + getStepCost(state.pts[cat] + 1) > getAvailPts()) return toast(t('not_enough_pts')); state.pts[cat]++; } else if (state.pts[cat] > 0) state.pts[cat]--; renderPlayerModal(); }
+function stepPt(cat, delta) { if (delta > 0) { if (state.pts[cat] >= 12 || getUsedPts() + getStepCost(state.pts[cat] + 1) > getAvailPts()) return toast('Not enough points!'); state.pts[cat]++; } else if (state.pts[cat] > 0) state.pts[cat]--; renderPlayerModal(); }
 
 function openBoosterPicker(slot) {
     const cur = slot === 1 ? state.b1 : state.b2;
-    document.getElementById('subModalTitle').textContent = t('select_booster_slot', { slot });
-    document.getElementById('subModalBody').innerHTML = `${cur ? `<button onclick="setBooster(${slot}, null)" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">${t('remove_booster')}</button>` : ''}${BOOSTERS.map(b => `<div onclick="setBooster(${slot}, '${b.id}')" class="p-3 rounded-xl cursor-pointer border ${cur?.id===b.id ? 'border-ef-lime bg-ef-lime/10' : 'border-white/10 bg-ef-panel hover:border-white/30'}"><div class="font-bold text-xs mb-1">${b.name}</div><div class="text-[11px] text-slate-400">${Object.keys(b.stats).map(k => getStatLabel(k) + ' +1').join(' • ')}</div></div>`).join('')}`;
+    document.getElementById('subModalTitle').textContent = `Select Booster (Slot ${slot})`;
+    document.getElementById('subModalBody').innerHTML = `${cur ? `<button onclick="setBooster(${slot}, null)" class="w-full py-2 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">Remove Booster</button>` : ''}${BOOSTERS.map(b => `<div onclick="setBooster(${slot}, '${b.id}')" class="p-3 rounded-xl cursor-pointer border ${cur?.id===b.id ? 'border-ef-lime bg-ef-lime/10' : 'border-white/10 bg-ef-panel hover:border-white/30'}"><div class="font-bold text-xs mb-1">${b.name}</div><div class="text-[11px] text-slate-400">${Object.keys(b.stats).map(k => k.replace(/([A-Z])/g,' $1') + ' +1').join(' • ')}</div></div>`).join('')}`;
     toggleEl('subModal', true);
 }
 function setBooster(slot, id) { const b = id ? BOOSTERS.find(x => x.id === id) : null; if (slot === 1) state.b1 = b; else state.b2 = b; toggleEl('subModal', false); renderPlayerModal(); }
 
 function openPosModal() {
     const sec = state.player.secPos;
-    document.getElementById('subModalTitle').textContent = `${t('pos_boosters')} (${state.posTokens.length}/2)`;
-    document.getElementById('subModalBody').innerHTML = sec.length ? sec.map(pos => { const active = state.posTokens.includes(pos); return `<button onclick="togglePosToken('${pos}')" class="w-full p-3 rounded-xl border flex justify-between items-center ${active ? 'border-emerald-400 bg-emerald-400/15' : 'border-white/10 bg-ef-panel'}"><span class="font-bold text-sm">${pos}</span><span class="text-xs font-bold ${active ? 'text-emerald-400' : 'text-slate-400'}">${active ? t('full_boosted') : t('secondary_pos')}</span></button>`; }).join('') : `<p class="text-xs text-slate-400 text-center py-4">${t('no_sec_pos')}</p>`;
+    document.getElementById('subModalTitle').textContent = `Position Boosters (${state.posTokens.length}/2)`;
+    document.getElementById('subModalBody').innerHTML = sec.length ? sec.map(pos => { const active = state.posTokens.includes(pos); return `<button onclick="togglePosToken('${pos}')" class="w-full p-3 rounded-xl border flex justify-between items-center ${active ? 'border-emerald-400 bg-emerald-400/15' : 'border-white/10 bg-ef-panel'}"><span class="font-bold text-sm">${pos}</span><span class="text-xs font-bold ${active ? 'text-emerald-400' : 'text-slate-400'}">${active ? 'Full (Boosted)' : 'Secondary'}</span></button>`; }).join('') : `<p class="text-xs text-slate-400 text-center py-4">No secondary positions available.</p>`;
     toggleEl('subModal', true);
 }
-function togglePosToken(pos) { const idx = state.posTokens.indexOf(pos); if (idx > -1) state.posTokens.splice(idx, 1); else if (state.posTokens.length < 2) state.posTokens.push(pos); else return toast(t('max_pos_tokens')); openPosModal(); renderPlayerModal(); }
+function togglePosToken(pos) { const idx = state.posTokens.indexOf(pos); if (idx > -1) state.posTokens.splice(idx, 1); else if (state.posTokens.length < 2) state.posTokens.push(pos); else return toast('Max 2 Position tokens!'); openPosModal(); renderPlayerModal(); }
 
 function openManager(id) {
     const m = MANAGERS.find(x => x.id === id);
-    if (!m) return;
-    activeManagerId = id;
-    const tacticLabels = I18N[currentLang]?.tactics || I18N.en.tactics;
-    const boosterText = currentLang === 'vi' ? m.boosterVi : m.booster;
-    const descText = currentLang === 'vi' ? m.descVi : m.desc;
-
-    document.getElementById('modalBadge').textContent = t('manager_badge');
-    document.getElementById('modalTitle').textContent = m.name;
-    document.getElementById('modalBody').innerHTML = `<div class="flex items-center gap-4 bg-ef-panel p-4 rounded-xl"><img src="${m.image}" onerror="this.classList.add('hidden')" class="w-16 h-16 rounded-xl object-cover bg-ef-bg"><div class="space-y-1 text-xs"><div>${t('club_label')}: <b>${m.club}</b></div><div class="text-ef-lime font-bold">${t('booster_label')}: ${boosterText}</div><div class="text-slate-400">${descText}</div></div></div><div class="space-y-2.5 bg-ef-bg p-4 rounded-xl">${Object.entries(m.prof).map(([k, v]) => `<div><div class="flex justify-between text-xs font-bold mb-1"><span>${tacticLabels[k] || k.replace(/([A-Z])/g,' $1')}</span><span class="${v>=85?'text-ef-lime':''}">${v}</span></div><div class="h-1.5 bg-ef-panel rounded-full overflow-hidden"><div class="h-full ${v>=85?'bg-ef-lime':'bg-sky-500'}" style="width:${v}%"></div></div></div>`).join('')}</div>`;
+    document.getElementById('modalBadge').textContent = 'MANAGER'; document.getElementById('modalTitle').textContent = m.name;
+    document.getElementById('modalBody').innerHTML = `<div class="flex items-center gap-4 bg-ef-panel p-4 rounded-xl"><img src="${m.image}" onerror="this.classList.add('hidden')" class="w-16 h-16 rounded-xl object-cover bg-ef-bg"><div class="space-y-1 text-xs"><div>Club: <b>${m.club}</b></div><div class="text-ef-lime font-bold">Booster: ${m.booster}</div><div class="text-slate-400">${m.desc}</div></div></div><div class="space-y-2.5 bg-ef-bg p-4 rounded-xl">${Object.entries(m.prof).map(([k, v]) => `<div><div class="flex justify-between text-xs font-bold mb-1"><span>${k.replace(/([A-Z])/g,' $1')}</span><span class="${v>=85?'text-ef-lime':''}">${v}</span></div><div class="h-1.5 bg-ef-panel rounded-full overflow-hidden"><div class="h-full ${v>=85?'bg-ef-lime':'bg-sky-500'}" style="width:${v}%"></div></div></div>`).join('')}</div>`;
     toggleEl('mainModal', true);
 }
 
@@ -799,7 +458,7 @@ function toggleEl(id, show) {
     el.classList.toggle('flex', show);
 }
 
-function closeModal() { activeManagerId = null; toggleEl('mainModal', false); }
+function closeModal() { toggleEl('mainModal', false); }
 function closeSubModal() { toggleEl('subModal', false); }
 
 function loadPlayerProfile(id) {
@@ -830,7 +489,6 @@ function handleSearch(val) {
 }
 
 async function saveUserProfile(user, username) {
-    if (!db) return { username: username || 'Manager', email: user.email || '', savedBuilds: [] };
     const cleanName = (username || (user.email ? user.email.split('@')[0] : 'Manager')).trim();
     const userRef = doc(db, 'users', user.uid);
     const snap = await getDoc(userRef);
@@ -855,7 +513,6 @@ async function saveUserProfile(user, username) {
 }
 
 async function loadUserProfile(user) {
-    if (!db) return { username: user.email ? user.email.split('@')[0] : 'Manager', email: user.email || '', savedBuilds: [] };
     const userRef = doc(db, 'users', user.uid);
     const snap = await getDoc(userRef);
     if (snap.exists()) {
@@ -894,7 +551,7 @@ function updateAuthUI() {
             <div class="flex items-center gap-2 bg-ef-panel px-3 py-1 rounded-full border border-ef-lime/40">
                 <i class="fa-solid fa-user-check text-ef-lime text-xs"></i>
                 <span class="text-xs font-bold text-white">${displayName}</span>
-                <button type="button" id="signOutBtn" title="${t('sign_out')}" class="text-slate-400 hover:text-rose-400 ml-1 transition cursor-pointer">
+                <button type="button" id="signOutBtn" title="Sign Out" class="text-slate-400 hover:text-rose-400 ml-1 transition cursor-pointer">
                     <i class="fa-solid fa-right-from-bracket text-xs"></i>
                 </button>
             </div>
@@ -902,16 +559,16 @@ function updateAuthUI() {
     } else {
         container.innerHTML = `
             <button type="button" id="openSignInBtn" onclick="openAuthModal('signin')" class="bg-ef-surface hover:bg-white/10 text-white font-bold text-xs px-3.5 py-1.5 rounded-full border border-white/10 transition cursor-pointer">
-                ${t('sign_in')}
+                Sign In
             </button>
             <button type="button" id="openSignUpBtn" onclick="openAuthModal('signup')" class="bg-ef-lime hover:bg-ef-limeHover text-black font-bold text-xs px-3.5 py-1.5 rounded-full transition shadow-md cursor-pointer">
-                ${t('sign_up')}
+                Sign Up
             </button>
         `;
     }
 }
 
-function openAuthModal(mode, preserveInputs = false) {
+function openAuthModal(mode) {
     currentAuthMode = mode;
     const emailGroup = document.getElementById('emailFieldGroup');
     const usernameGroup = document.getElementById('usernameFieldGroup');
@@ -923,30 +580,28 @@ function openAuthModal(mode, preserveInputs = false) {
     const toggleText = document.getElementById('authToggleText');
     const toggleBtn = document.getElementById('authToggleBtn');
 
-    if (!preserveInputs) {
-        if (emailInputEl) emailInputEl.value = '';
-        if (usernameInputEl) usernameInputEl.value = '';
-        if (passwordInputEl) passwordInputEl.value = '';
-    }
+    if (emailInputEl) emailInputEl.value = '';
+    if (usernameInputEl) usernameInputEl.value = '';
+    if (passwordInputEl) passwordInputEl.value = '';
 
     if (mode === 'signup') {
         if (emailGroup) emailGroup.classList.remove('hidden');
         if (usernameGroup) usernameGroup.classList.remove('hidden');
         if (emailInputEl) emailInputEl.required = true;
         if (usernameInputEl) usernameInputEl.required = true;
-        if (subtitle) subtitle.textContent = t('signup_subtitle');
-        if (submitBtn) submitBtn.textContent = t('create_account');
-        if (toggleText) toggleText.textContent = t('already_have_account');
-        if (toggleBtn) toggleBtn.textContent = t('sign_in');
+        if (subtitle) subtitle.textContent = "Create a cloud account to sync your builds";
+        if (submitBtn) submitBtn.textContent = "Create Account";
+        if (toggleText) toggleText.textContent = "Already have an account?";
+        if (toggleBtn) toggleBtn.textContent = "Sign In";
     } else {
         if (emailGroup) emailGroup.classList.remove('hidden');
         if (usernameGroup) usernameGroup.classList.add('hidden');
         if (emailInputEl) emailInputEl.required = true;
         if (usernameInputEl) usernameInputEl.required = false;
-        if (subtitle) subtitle.textContent = t('signin_subtitle');
-        if (submitBtn) submitBtn.textContent = t('sign_in');
-        if (toggleText) toggleText.textContent = t('dont_have_account');
-        if (toggleBtn) toggleBtn.textContent = t('sign_up');
+        if (subtitle) subtitle.textContent = "Sign in with your email to access cloud squads";
+        if (submitBtn) submitBtn.textContent = "Sign In";
+        if (toggleText) toggleText.textContent = "Don't have an account?";
+        if (toggleBtn) toggleBtn.textContent = "Sign Up";
     }
 
     setAuthModalOpen(true);
@@ -954,25 +609,20 @@ function openAuthModal(mode, preserveInputs = false) {
 
 async function handleAuthSubmit(e) {
     e.preventDefault();
-    if (!auth || !db || firebaseConfig.apiKey === "demo-api-key") {
-        toast(t('toast_firebase_missing'));
-        return;
-    }
-
     const pass = document.getElementById('authPassword')?.value.trim() || '';
     const usernameInput = document.getElementById('authUsername')?.value.trim() || '';
     const emailInput = document.getElementById('authEmail')?.value.trim() || '';
     const submitBtn = document.getElementById('authSubmitBtn');
 
     if (!emailInput || !pass) {
-        toast(t('toast_fill_fields'));
+        toast('Vui lòng nhập đầy đủ Email và Password!');
         return;
     }
 
-    const originalText = submitBtn ? submitBtn.textContent : t('sign_in');
+    const originalText = submitBtn ? submitBtn.textContent : 'Sign In';
     if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = t('signing_in');
+        submitBtn.textContent = 'Signing...';
     }
 
     try {
@@ -981,7 +631,7 @@ async function handleAuthSubmit(e) {
             currentUser = cred.user;
             currentUserProfile = await saveUserProfile(cred.user, usernameInput);
             updateAuthUI();
-            toast(t('toast_signup_success', { name: currentUserProfile.username }));
+            toast(`Đăng ký thành công! Xin chào ${currentUserProfile.username}`);
         } else {
             const cred = await signInWithEmailAndPassword(auth, emailInput, pass);
             currentUser = cred.user;
@@ -995,10 +645,12 @@ async function handleAuthSubmit(e) {
                 username: fetchedUsername,
                 email: cred.user.email
             };
+            // Cập nhật Navbar ngay lập tức không cần đợi Firestore
             updateAuthUI();
             setAuthModalOpen(false);
-            toast(t('toast_signin_success', { name: currentUserProfile.username }));
+            toast(`Đăng nhập thành công! Xin chào ${currentUserProfile.username}`);
 
+            // Tải thêm profile từ Firestore ở nền
             loadUserProfile(cred.user).then(profile => {
                 currentUserProfile = profile;
                 updateAuthUI();
@@ -1007,7 +659,7 @@ async function handleAuthSubmit(e) {
         }
         setAuthModalOpen(false);
     } catch (error) {
-        toast(t('toast_error', { msg: error.message }));
+        toast(`Lỗi: ${error.message}`);
     } finally {
         if (submitBtn) {
             submitBtn.disabled = false;
@@ -1017,36 +669,33 @@ async function handleAuthSubmit(e) {
 }
 
 async function handleSignOut() {
-    if (!auth) return;
     try {
         await signOut(auth);
         currentUser = null;
         currentUserProfile = null;
         updateAuthUI();
-        toast(t('toast_signout_success'));
+        toast('Đã đăng xuất.');
     } catch (error) {
-        toast(t('toast_signout_error', { msg: error.message }));
+        toast(`Lỗi đăng xuất: ${error.message}`);
     }
 }
 
-if (auth) {
-    onAuthStateChanged(auth, async (user) => {
-        currentUser = user || null;
-        if (user) {
-            try {
-                currentUserProfile = await loadUserProfile(user);
-            } catch (err) {
-                currentUserProfile = {
-                    username: user.email ? user.email.split('@')[0] : 'Manager',
-                    email: user.email || ''
-                };
-            }
-        } else {
-            currentUserProfile = null;
+onAuthStateChanged(auth, async (user) => {
+    currentUser = user || null;
+    if (user) {
+        try {
+            currentUserProfile = await loadUserProfile(user);
+        } catch (err) {
+            currentUserProfile = {
+                username: user.email ? user.email.split('@')[0] : 'Manager',
+                email: user.email || ''
+            };
         }
-        updateAuthUI();
-    });
-}
+    } else {
+        currentUserProfile = null;
+    }
+    updateAuthUI();
+});
 
 document.addEventListener('DOMContentLoaded', () => {
     const authNavContainer = document.getElementById('authNavContainer');
@@ -1088,26 +737,126 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    applyStaticTranslations();
     updateAuthUI();
 });
 
 function toast(msg) {
-    const tEl = document.getElementById('toast');
+    const t = document.getElementById('toast');
     const msgEl = document.getElementById('toastMsg');
-    if (!tEl || !msgEl) return;
+    if (!t || !msgEl) return;
     msgEl.textContent = msg;
-    tEl.classList.remove('translate-y-20', 'opacity-0');
-    setTimeout(() => tEl.classList.add('translate-y-20', 'opacity-0'), 2200);
+    t.classList.remove('translate-y-20', 'opacity-0');
+    setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2200);
 }
 
+const BALLON_DOR_DETAILS = {
+    2000: { name: 'Luís Figo', nation: 'Bồ Đào Nha', flag: 'pt', image: 'figo.png', club: 'Barcelona / Real Madrid', pos: 'Tiền vệ cánh', season: '1999/00 – 2000', goals: '14 bàn', assists: '18 kiến tạo', matches: '54 trận', trophies: 'Siêu Cúp Tây Ban Nha', note: 'Nhạc trưởng cánh phải nổi bật bậc nhất châu Âu giai đoạn chuyển giao thế kỷ trước khi gia nhập Real Madrid.' },
+    2001: { name: 'Michael Owen', nation: 'Anh', flag: 'gb-eng', image: 'owen.png', club: 'Liverpool', pos: 'Tiền đạo cắm', season: '2000/01 – 2001', goals: '28 bàn', assists: '7 kiến tạo', matches: '52 trận', trophies: 'FA Cup, Cúp Liên đoàn Anh, UEFA Cup', note: 'Ghi dấu ấn đậm nét với cú đúp quyết định ở chung kết FA Cup 2001 và cú ăn ba cúp cùng Liverpool.' },
+    2002: { name: 'Ronaldo Nazário', nation: 'Brazil', flag: 'br', image: 'r9.png', club: 'Inter Milan / Real Madrid', pos: 'Tiền đạo cắm', season: '2001/02 – 2002', goals: '30 bàn', assists: '6 kiến tạo', matches: '44 trận', trophies: 'World Cup 2002, Cúp Liên lục địa', note: 'Vua phá lưới World Cup 2002 với 8 bàn thắng, hoàn tất màn tái xuất đỉnh cao sau chấn thương.' },
+    2003: { name: 'Pavel Nedvěd', nation: 'CH Séc', flag: 'cz', image: 'nedved.png', club: 'Juventus', pos: 'Tiền vệ công / Cánh trái', season: '2002/03 – 2003', goals: '14 bàn', assists: '12 kiến tạo', matches: '53 trận', trophies: 'Serie A, Siêu Cúp Ý', note: 'Trụ cột tuyến giữa đưa Juventus giành Scudetto và vào tới chung kết UEFA Champions League 2003.' },
+    2004: { name: 'Andriy Shevchenko', nation: 'Ukraine', flag: 'ua', image: 'shevchenko.png', club: 'AC Milan', pos: 'Tiền đạo cắm', season: '2003/04 – 2004', goals: '29 bàn', assists: '6 kiến tạo', matches: '48 trận', trophies: 'Serie A, Siêu Cúp châu Âu', note: 'Vua phá lưới Serie A mùa 2003/04 với 24 bàn, góp công lớn giúp AC Milan đăng quang.' },
+    2005: { name: 'Ronaldinho', nation: 'Brazil', flag: 'br', image: 'ronaldinho.png', club: 'FC Barcelona', pos: 'Tiền vệ tấn công / Cánh trái', season: '2004/05 – 2005', goals: '26 bàn', assists: '19 kiến tạo', matches: '52 trận', trophies: 'La Liga, FIFA Confederations Cup', note: 'Ngôi sao sáng nhất La Liga 2004/05, mở ra chu kỳ thành công mới cho FC Barcelona.' },
+    2006: { name: 'Fabio Cannavaro', nation: 'Ý', flag: 'it', image: 'cannavaro.png', club: 'Juventus / Real Madrid', pos: 'Trung vệ', season: '2005/06 – 2006', goals: '1 bàn', assists: '2 kiến tạo', matches: '54 trận', trophies: 'World Cup 2006', note: 'Đội trưởng ĐT Ý tại World Cup 2006, chỉ huy hàng thủ vững chắc suốt giải đấu.' },
+    2007: { name: 'Kaká', nation: 'Brazil', flag: 'br', image: 'kaká.png', club: 'AC Milan', pos: 'Tiền vệ tấn công', season: '2006/07 – 2007', goals: '19 bàn', assists: '12 kiến tạo', matches: '51 trận', trophies: 'UEFA Champions League, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Vua phá lưới Champions League 2006/07 với 10 bàn, dẫn dắt AC Milan vô địch châu Âu.' },
+    2008: { name: 'Cristiano Ronaldo', nation: 'Bồ Đào Nha', flag: 'pt', image: 'cr7_2008.png', club: 'Manchester United', pos: 'Tiền vệ cánh / Tiền đạo', season: '2007/08 – 2008', goals: '42 bàn (mùa 07/08)', assists: '8 kiến tạo', matches: '49 trận', trophies: 'Premier League, UEFA Champions League, FIFA Club World Cup', note: 'Giành cú đúp danh hiệu tập thể lớn cùng Man Utd và Chiếc Giày Vàng châu Âu.' },
+    2009: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'FC Barcelona', pos: 'Tiền đạo phải / Hộ công', season: '2008/09 – 2009', goals: '41 bàn (năm 2009)', assists: '13 kiến tạo', matches: '64 trận', trophies: 'La Liga, Copa del Rey, UEFA Champions League, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Góp công lớn vào cú ăn sáu lịch sử của Barcelona và giành Quả Bóng Vàng đầu tiên.' },
+    2010: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'FC Barcelona', pos: 'Tiền đạo / Hộ công', season: '2010', goals: '60 bàn', assists: '17 kiến tạo', matches: '64 trận', trophies: 'La Liga, Siêu Cúp Tây Ban Nha', note: 'Cán mốc 60 bàn thắng trong năm dương lịch 2010 và đoạt Chiếc Giày Vàng châu Âu.' },
+    2011: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'FC Barcelona', pos: 'Tiền đạo / Hộ công', season: '2011', goals: '59 bàn', assists: '30 kiến tạo', matches: '70 trận', trophies: 'La Liga, UEFA Champions League, Siêu Cúp Tây Ban Nha, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Đạt hiệu suất ghi bàn và kiến tạo cực cao trong năm Barcelona thâu tóm 5 danh hiệu.' },
+    2012: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'FC Barcelona', pos: 'Tiền đạo / Hộ công', season: '2012', goals: '91 bàn', assists: '22 kiến tạo', matches: '69 trận', trophies: 'Copa del Rey', note: 'Thiết lập kỷ lục 91 bàn thắng trong một năm dương lịch ở cấp CLB và đội tuyển.' },
+    2013: { name: 'Cristiano Ronaldo', nation: 'Bồ Đào Nha', flag: 'pt', image: 'cr7_2008.png', club: 'Real Madrid', pos: 'Tiền đạo cánh trái / Tiền đạo', season: '2013', goals: '69 bàn', assists: '15 kiến tạo', matches: '59 trận', trophies: 'Siêu Cúp Tây Ban Nha', note: 'Duy trì hiệu suất ghi bàn bùng nổ suốt năm 2013 cho Real Madrid và ĐT Bồ Đào Nha.' },
+    2014: { name: 'Cristiano Ronaldo', nation: 'Bồ Đào Nha', flag: 'pt', image: 'cr7_2008.png', club: 'Real Madrid', pos: 'Tiền đạo cánh trái / Tiền đạo', season: '2014', goals: '61 bàn', assists: '22 kiến tạo', matches: '60 trận', trophies: 'UEFA Champions League, Copa del Rey, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Vua phá lưới Champions League 2013/14 với 17 bàn, giúp Real Madrid giành La Décima.' },
+    2015: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'FC Barcelona', pos: 'Tiền đạo phải', season: '2015', goals: '52 bàn', assists: '26 kiến tạo', matches: '61 trận', trophies: 'La Liga, Copa del Rey, UEFA Champions League, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Hoàn tất cú ăn ba mùa 2014/15 và cùng Barcelona giành 5 danh hiệu trong năm 2015.' },
+    2016: { name: 'Cristiano Ronaldo', nation: 'Bồ Đào Nha', flag: 'pt', image: 'cr7_2008.png', club: 'Real Madrid', pos: 'Tiền đạo / Cánh trái', season: '2016', goals: '55 bàn', assists: '17 kiến tạo', matches: '57 trận', trophies: 'UEFA Champions League, EURO 2016, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Vô địch Champions League cùng Real Madrid và lên ngôi EURO 2016 cùng ĐT Bồ Đào Nha.' },
+    2017: { name: 'Cristiano Ronaldo', nation: 'Bồ Đào Nha', flag: 'pt', image: 'cr7_2008.png', club: 'Real Madrid', pos: 'Tiền đạo / Cánh trái', season: '2017', goals: '53 bàn', assists: '13 kiến tạo', matches: '59 trận', trophies: 'La Liga, UEFA Champions League, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Vua phá lưới Champions League 2016/17 và giành Quả Bóng Vàng thứ 5.' },
+    2018: { name: 'Luka Modrić', nation: 'Croatia', flag: 'hr', image: 'modric.png', club: 'Real Madrid', pos: 'Tiền vệ trung tâm', season: '2018', goals: '4 bàn', assists: '10 kiến tạo', matches: '62 trận', trophies: 'UEFA Champions League, FIFA Club World Cup', note: 'Giành Quả Bóng Vàng World Cup 2018 khi đưa Croatia vào chung kết và vô địch C1 cùng Real Madrid.' },
+    2019: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'FC Barcelona', pos: 'Tiền đạo phải / Hộ công', season: '2019', goals: '50 bàn', assists: '18 kiến tạo', matches: '58 trận', trophies: 'La Liga', note: 'Giành Chiếc Giày Vàng châu Âu thứ 6 và trở thành cầu thủ đầu tiên có 6 Quả Bóng Vàng.' },
+    2021: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'Barcelona / PSG', pos: 'Tiền đạo phải / Hộ công', season: '2021', goals: '43 bàn', assists: '18 kiến tạo', matches: '61 trận', trophies: 'Copa América 2021, Copa del Rey', note: 'Giải cơn khát danh hiệu lớn cùng ĐT Argentina tại Copa América 2021 và nâng tổng số QBV lên 7.' },
+    2022: { name: 'Karim Benzema', nation: 'Pháp', flag: 'fr', image: 'benzema.png', club: 'Real Madrid', pos: 'Tiền đạo cắm', season: '2021/22 – 2022', goals: '44 bàn (mùa 21/22)', assists: '15 kiến tạo', matches: '46 trận', trophies: 'La Liga, UEFA Champions League, Siêu Cúp châu Âu, UEFA Nations League', note: 'Đầu tàu ghi bàn mùa 2021/22 với 15 bàn ở Champions League, đưa Real Madrid lên ngôi vô địch.' },
+    2023: { name: 'Lionel Messi', nation: 'Argentina', flag: 'ar', image: 'messi_2009.png', club: 'PSG / Inter Miami', pos: 'Tiền đạo / Hộ công', season: '2022/23 – 2023', goals: '38 bàn (mùa 22/23)', assists: '25 kiến tạo', matches: '54 trận', trophies: 'World Cup 2022, Ligue 1, Leagues Cup', note: 'Giành chức vô địch World Cup 2022 cùng ĐT Argentina và đoạt Quả Bóng Vàng thứ 8.' },
+    2024: { name: 'Rodri', nation: 'Tây Ban Nha', flag: 'es', image: 'rodri.png', club: 'Manchester City', pos: 'Tiền vệ phòng ngự / Trung tâm', season: '2023/24 – 2024', goals: '12 bàn', assists: '14 kiến tạo', matches: '63 trận', trophies: 'Premier League, EURO 2024, Siêu Cúp châu Âu, FIFA Club World Cup', note: 'Nhân tố giữ nhịp tuyến giữa giúp Man City vô địch Anh và Tây Ban Nha đăng quang EURO 2024.' },
+    2025: { name: 'Ousmane Dembélé', nation: 'Pháp', flag: 'fr', image: 'dembele.png', club: 'Paris Saint-Germain', pos: 'Tiền đạo cánh', season: '2024/25 – 2025', goals: '33 bàn (mùa 24/25)', assists: '15 kiến tạo', matches: '53 trận', trophies: 'Ligue 1, Coupe de France, UEFA Champions League', note: 'Mùa giải bùng nổ trên hàng công PSG với khả năng tạo đột biến cao ở cả giải quốc nội lẫn cúp châu Âu.' }
+};
+
+function openBallonDorDetail(year) {
+    const info = BALLON_DOR_DETAILS[year];
+    if (!info) return;
+
+    const badgeEl = document.getElementById('modalBadge');
+    const titleEl = document.getElementById('modalTitle');
+    const bodyEl = document.getElementById('modalBody');
+    const flagUrl = info.flag ? `https://flagcdn.com/w80/${info.flag}.png` : '';
+
+    if (badgeEl) badgeEl.textContent = `BALLON D'OR ${year}`;
+    if (titleEl) titleEl.textContent = info.name;
+    if (bodyEl) {
+        bodyEl.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+                <!-- BÊN TRÁI: THÔNG TIN & THÔNG SỐ NGOÀI ĐỜI -->
+                <div class="md:col-span-7 flex flex-col justify-between space-y-4">
+                    <div class="bg-ef-panel p-4 rounded-xl border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-lg font-bold text-white">${info.name}</div>
+                            <div class="text-xs text-slate-400 mt-0.5">${info.club} • ${info.nation} • ${info.season}</div>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-ef-lime text-black font-extrabold text-xs">${info.pos}</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-ef-bg p-3.5 rounded-xl border border-white/10 text-center">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wide">Bàn thắng</div>
+                            <div class="font-display font-extrabold text-2xl text-ef-lime mt-1">${info.goals}</div>
+                        </div>
+                        <div class="bg-ef-bg p-3.5 rounded-xl border border-white/10 text-center">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wide">Kiến tạo</div>
+                            <div class="font-display font-extrabold text-2xl text-emerald-400 mt-1">${info.assists}</div>
+                        </div>
+                        <div class="bg-ef-bg p-3.5 rounded-xl border border-white/10 text-center">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wide">Số trận</div>
+                            <div class="font-display font-extrabold text-2xl text-white mt-1">${info.matches}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-ef-bg p-4 rounded-xl border border-white/10 space-y-2 text-xs sm:text-sm">
+                        <div class="text-slate-200"><span class="font-bold text-ef-lime">Danh hiệu nổi bật:</span> ${info.trophies}</div>
+                        <div class="text-slate-400 leading-relaxed">${info.note}</div>
+                    </div>
+                </div>
+
+                <!-- BÊN PHẢI: ẢNH CẦU THỦ -->
+                <div class="md:col-span-5 flex items-center justify-center">
+                    <div class="player-flag-stage">
+                        <div class="player-portrait-box">
+                            <img
+                                src="${info.image || ''}"
+                                alt="${info.name}"
+                                onerror="this.classList.add('hidden')"
+                                class="portrait-photo"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    toggleEl('mainModal', true);
+}
+
+function syncBallonDorHoverButtons() {
+    const items = document.querySelectorAll('#ballonDorList > li');
+    items.forEach((li) => {
+        const btn = li.querySelector('button[onclick*="openBallonDorDetail"]');
+        if (btn && !btn.classList.contains('qbv-detail-btn')) {
+            btn.classList.add('qbv-detail-btn');
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    syncBallonDorHoverButtons();
+});
+
 // BIND TO WINDOW SCOPE
-window.state = state;
-window.setLanguage = setLanguage;
-window.toggleLanguage = toggleLanguage;
-window.onFilterChange = onFilterChange;
-window.renderPlayers = renderPlayers;
-window.handleSearch = handleSearch;
 window.openAuthModal = openAuthModal;
 window.setAuthModalOpen = setAuthModalOpen;
 window.handleAuthSubmit = handleAuthSubmit;
@@ -1130,9 +879,10 @@ window.setBooster = setBooster;
 window.openPosModal = openPosModal;
 window.togglePosToken = togglePosToken;
 window.toggleShowAllPlayers = toggleShowAllPlayers;
+window.handleSearch = handleSearch;
+window.openBallonDorDetail = openBallonDorDetail;
 
 // RENDER NGAY LẬP TỨC
-applyStaticTranslations();
 renderFilters();
 renderPlayers();
 renderManagers();
