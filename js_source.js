@@ -41,6 +41,7 @@ const I18N = {
         nav_players: "Players",
         nav_managers: "Managers",
         nav_team: "Dev Team",
+        nav_news: "News",
         search_placeholder: "Search players & managers...",
         latest_players: "Latest Players",
         latest_managers: "Latest Managers",
@@ -150,6 +151,7 @@ const I18N = {
         nav_players: "Cầu thủ",
         nav_managers: "HLV",
         nav_team: "Nhóm phát triển",
+        nav_news: "Trang báo",
         search_placeholder: "Tìm cầu thủ & HLV...",
         latest_players: "Cầu thủ mới nhất",
         latest_managers: "Huấn luyện viên mới nhất",
@@ -271,6 +273,33 @@ function getStatLabel(statKey) {
         || statKey.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
 }
 
+function injectNavNewsButton() {
+    const existing = document.getElementById('navNewsBtn');
+    const teamBtn = document.getElementById('navTeamBtn');
+    const mainNav = document.getElementById('mainNav')
+        || teamBtn?.parentElement
+        || document.getElementById('navPlayersBtn')?.parentElement
+        || document.querySelector('header nav');
+
+    if (!mainNav) return;
+
+    const btn = existing || document.createElement('button');
+    btn.id = 'navNewsBtn';
+    btn.type = 'button';
+    btn.setAttribute('onclick', "switchNavTab('news')");
+    if (!existing) {
+        btn.className = 'text-slate-400 hover:text-ef-lime transition cursor-pointer';
+    }
+    btn.textContent = t('nav_news');
+
+    // Luôn đặt ở cuối cùng sau Players, Managers và Dev Team
+    if (teamBtn && teamBtn.parentElement === mainNav) {
+        teamBtn.insertAdjacentElement('afterend', btn);
+    } else {
+        mainNav.appendChild(btn);
+    }
+}
+
 function injectLanguageSwitcher() {
     if (document.getElementById('langSwitcherBox')) return;
     const box = document.createElement('div');
@@ -292,12 +321,14 @@ function injectLanguageSwitcher() {
 
 function applyStaticTranslations() {
     document.documentElement.lang = currentLang;
+    injectNavNewsButton();
     injectLanguageSwitcher();
 
     const navMap = {
         navPlayersBtn: 'nav_players',
         navManagersBtn: 'nav_managers',
-        navTeamBtn: 'nav_team'
+        navTeamBtn: 'nav_team',
+        navNewsBtn: 'nav_news'
     };
     Object.entries(navMap).forEach(([id, key]) => {
         const el = document.getElementById(id);
@@ -548,10 +579,12 @@ function resetAll() {
 }
 
 function switchNavTab(tab) {
+    injectNavNewsButton();
     const navButtons = {
         players: document.getElementById('navPlayersBtn'),
         managers: document.getElementById('navManagersBtn'),
-        team: document.getElementById('navTeamBtn')
+        team: document.getElementById('navTeamBtn'),
+        news: document.getElementById('navNewsBtn')
     };
 
     Object.entries(navButtons).forEach(([key, btn]) => {
@@ -572,15 +605,36 @@ function switchNavTab(tab) {
         renderPlayers();
         renderManagers();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (tab === 'players') {
-        const el = document.getElementById('playersSection');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        return;
+    }
+
+    let el = null;
+    if (tab === 'players') {
+        el = document.getElementById('playersSection');
     } else if (tab === 'managers') {
-        const el = document.getElementById('managersSection');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        el = document.getElementById('managersSection');
     } else if (tab === 'team') {
-        const el = document.getElementById('teamAssignmentSection');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        el = document.getElementById('teamAssignmentSection');
+    } else if (tab === 'news') {
+        el = document.getElementById('newsSection')
+            || document.getElementById('news')
+            || document.getElementById('articleSection')
+            || document.getElementById('ballonDorSection')
+            || document.getElementById('ronaldoVideoSection')
+            || document.getElementById('messi2012Section');
+    }
+
+    if (el) {
+        el.style.scrollMarginTop = '72px';
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+        const hashMap = {
+            players: 'playersSection',
+            managers: 'managersSection',
+            team: 'teamAssignmentSection',
+            news: 'ballonDorSection'
+        };
+        if (hashMap[tab]) window.location.href = `index.html#${hashMap[tab]}`;
     }
 }
 
@@ -1005,12 +1059,10 @@ async function handleAuthSubmit(e) {
                 username: fetchedUsername,
                 email: cred.user.email
             };
-            // Cập nhật Navbar ngay lập tức không cần đợi Firestore
             updateAuthUI();
             setAuthModalOpen(false);
             toast(t('toast_signin_success', { name: currentUserProfile.username }));
 
-            // Tải thêm profile từ Firestore ở nền
             loadUserProfile(cred.user).then(profile => {
                 currentUserProfile = profile;
                 updateAuthUI();
@@ -1154,7 +1206,6 @@ function openBallonDorDetail(year) {
     if (bodyEl) {
         bodyEl.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-                <!-- BÊN TRÁI: THÔNG TIN & THÔNG SỐ NGOÀI ĐỜI -->
                 <div class="md:col-span-7 flex flex-col justify-between space-y-4">
                     <div class="bg-ef-panel p-4 rounded-xl border border-white/10 flex flex-wrap items-center justify-between gap-3">
                         <div>
@@ -1185,7 +1236,6 @@ function openBallonDorDetail(year) {
                     </div>
                 </div>
 
-                <!-- BÊN PHẢI: ẢNH CẦU THỦ -->
                 <div class="md:col-span-5 flex items-center justify-center">
                     <div class="player-flag-stage">
                         <div class="player-portrait-box">
