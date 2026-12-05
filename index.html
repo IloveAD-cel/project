@@ -19,7 +19,7 @@
         }
     </script>
     <link rel="stylesheet" href="css_source.css">
-</head> 
+</head>
 <body class="bg-ef-bg text-white antialiased selection:bg-ef-lime selection:text-black">
 
     <!-- TOP NAVBAR -->
@@ -41,10 +41,10 @@
                     <input id="topSearch" type="text" oninput="handleSearch(this.value)" placeholder="Search players & managers" class="w-full bg-ef-panel border border-white/5 focus:border-ef-lime rounded-lg pl-8 pr-3 py-1.5 text-xs outline-none">
                 </div>
                 <div id="authNavContainer" class="flex items-center gap-2">
-                    <button id="openSignInBtn" onclick="openAuthModal('signin')" class="bg-ef-surface hover:bg-white/10 text-white font-bold text-xs px-3.5 py-1.5 rounded-full border border-white/10 transition">
+                    <button id="openSignInBtn" type="button" onclick="openAuthModal('signin')" class="bg-ef-surface hover:bg-white/10 text-white font-bold text-xs px-3.5 py-1.5 rounded-full border border-white/10 transition cursor-pointer">
                         Sign In
                     </button>
-                    <button id="openSignUpBtn" onclick="openAuthModal('signup')" class="bg-ef-lime hover:bg-ef-limeHover text-black font-bold text-xs px-3.5 py-1.5 rounded-full transition shadow-md">
+                    <button id="openSignUpBtn" type="button" onclick="openAuthModal('signup')" class="bg-ef-lime hover:bg-ef-limeHover text-black font-bold text-xs px-3.5 py-1.5 rounded-full transition shadow-md cursor-pointer">
                         Sign Up
                     </button>
                 </div>
@@ -72,15 +72,14 @@
         <section id="playersSection" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-base">Latest Players</h2>
-                <div class="flex flex-wrap items-center gap-1.5" id="filterBars"></div>
             </div>
 
             <!-- Grid Players -->
             <div id="playersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5"></div>
 
-            <!-- Nút vàng giữa trang giống ảnh mẫu -->
+            <!-- Nút xem tất cả cầu thủ -->
             <div class="flex justify-center pt-2">
-                <button id="toggleAllBtn" onclick="toggleShowAllPlayers()" class="bg-ef-lime hover:bg-ef-limeHover text-black font-bold text-xs px-6 py-2.5 rounded-full shadow-md transition">
+                <button id="toggleAllBtn" type="button" onclick="toggleShowAllPlayers()" class="bg-ef-lime hover:bg-ef-limeHover text-black font-bold text-xs px-6 py-2.5 rounded-full shadow-md transition cursor-pointer">
                     See all new players <i class="fa-solid fa-arrow-right ml-1"></i>
                 </button>
             </div>
@@ -94,47 +93,150 @@
             </div>
             <div id="managersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
         </section>
-    </main>
 
-    <!-- ==================== MỤC MỚI 1: DANH SÁCH QUẢ BÓNG VÀNG (FIELDSET + LI) ==================== -->
+        <!-- DANH SÁCH QUẢ BÓNG VÀNG -->
         <section id="ballonDorSection">
             <fieldset class="bg-ef-surface border border-ef-lime/40 rounded-2xl p-5 sm:p-6 shadow-xl">
                 <legend class="px-3 py-1 bg-ef-panel border border-ef-lime/50 rounded-full text-sm sm:text-base font-bold text-ef-lime tracking-wide">
                     <i class="fa-solid fa-trophy mr-1.5"></i> Danh Sách Quả Bóng Vàng (2000 – Nay)
                 </legend>
 
-                <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 mt-3 text-xs sm:text-sm">
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2000</span><span>Luís Figo (Bồ Đào Nha)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2001</span><span>Michael Owen (Anh)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2002</span><span>Ronaldo Nazário (Brazil)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2003</span><span>Pavel Nedvěd (CH Séc)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2004</span><span>Andriy Shevchenko (Ukraine)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2005</span><span>Ronaldinho (Brazil)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2006</span><span>Fabio Cannavaro (Ý)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2007</span><span>Kaká (Brazil)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2008</span><span>Cristiano Ronaldo (Bồ Đào Nha)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2009</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2010</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2011</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2012</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2013</span><span>Cristiano Ronaldo (Bồ Đào Nha)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2014</span><span>Cristiano Ronaldo (Bồ Đào Nha)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2015</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2016</span><span>Cristiano Ronaldo (Bồ Đào Nha)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2017</span><span>Cristiano Ronaldo (Bồ Đào Nha)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2018</span><span>Luka Modrić (Croatia)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2019</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/40 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between text-slate-400"><span class="font-bold">2020</span><span>Không trao giải (COVID-19)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2021</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2022</span><span>Karim Benzema (Pháp)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2023</span><span>Lionel Messi (Argentina)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2024</span><span>Rodri (Tây Ban Nha)</span></li>
-                    <li class="bg-ef-panel/70 border border-white/5 rounded-xl px-3.5 py-2.5 flex justify-between"><span class="font-bold text-ef-lime">2025</span><span>Ousmane Dembélé (Pháp)</span></li>
+                <ul id="ballonDorList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-3 text-xs sm:text-sm">
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2000</span>
+                        <button type="button" onclick="openBallonDorDetail(2000)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Luís Figo (Bồ Đào Nha)">Luís Figo (Bồ Đào Nha)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2001</span>
+                        <button type="button" onclick="openBallonDorDetail(2001)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Michael Owen (Anh)">Michael Owen (Anh)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2002</span>
+                        <button type="button" onclick="openBallonDorDetail(2002)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Ronaldo Nazário (Brazil)">Ronaldo Nazário (Brazil)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2003</span>
+                        <button type="button" onclick="openBallonDorDetail(2003)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Pavel Nedvěd (CH Séc)">Pavel Nedvěd (CH Séc)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2004</span>
+                        <button type="button" onclick="openBallonDorDetail(2004)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Andriy Shevchenko (Ukraine)">Andriy Shevchenko (Ukraine)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2005</span>
+                        <button type="button" onclick="openBallonDorDetail(2005)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Ronaldinho (Brazil)">Ronaldinho (Brazil)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2006</span>
+                        <button type="button" onclick="openBallonDorDetail(2006)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Fabio Cannavaro (Ý)">Fabio Cannavaro (Ý)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2007</span>
+                        <button type="button" onclick="openBallonDorDetail(2007)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Kaká (Brazil)">Kaká (Brazil)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2008</span>
+                        <button type="button" onclick="openBallonDorDetail(2008)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Cristiano Ronaldo (Bồ Đào Nha)">Cristiano Ronaldo (Bồ Đào Nha)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2009</span>
+                        <button type="button" onclick="openBallonDorDetail(2009)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2010</span>
+                        <button type="button" onclick="openBallonDorDetail(2010)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2011</span>
+                        <button type="button" onclick="openBallonDorDetail(2011)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2012</span>
+                        <button type="button" onclick="openBallonDorDetail(2012)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2013</span>
+                        <button type="button" onclick="openBallonDorDetail(2013)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Cristiano Ronaldo (Bồ Đào Nha)">Cristiano Ronaldo (Bồ Đào Nha)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2014</span>
+                        <button type="button" onclick="openBallonDorDetail(2014)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Cristiano Ronaldo (Bồ Đào Nha)">Cristiano Ronaldo (Bồ Đào Nha)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2015</span>
+                        <button type="button" onclick="openBallonDorDetail(2015)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2016</span>
+                        <button type="button" onclick="openBallonDorDetail(2016)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Cristiano Ronaldo (Bồ Đào Nha)">Cristiano Ronaldo (Bồ Đào Nha)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2017</span>
+                        <button type="button" onclick="openBallonDorDetail(2017)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Cristiano Ronaldo (Bồ Đào Nha)">Cristiano Ronaldo (Bồ Đào Nha)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2018</span>
+                        <button type="button" onclick="openBallonDorDetail(2018)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Luka Modrić (Croatia)">Luka Modrić (Croatia)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2019</span>
+                        <button type="button" onclick="openBallonDorDetail(2019)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/40 border border-white/5 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-slate-400">
+                        <span class="font-bold">2020</span>
+                        <span class="text-[11px] italic justify-self-center">Không trao</span>
+                        <span class="truncate text-right">COVID-19</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2021</span>
+                        <button type="button" onclick="openBallonDorDetail(2021)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2022</span>
+                        <button type="button" onclick="openBallonDorDetail(2022)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Karim Benzema (Pháp)">Karim Benzema (Pháp)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2023</span>
+                        <button type="button" onclick="openBallonDorDetail(2023)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Lionel Messi (Argentina)">Lionel Messi (Argentina)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2024</span>
+                        <button type="button" onclick="openBallonDorDetail(2024)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Rodri (Tây Ban Nha)">Rodri (Tây Ban Nha)</span>
+                    </li>
+                    <li class="bg-ef-panel/70 hover:bg-ef-panel border border-white/5 hover:border-ef-lime/30 rounded-xl px-3.5 py-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 transition">
+                        <span class="font-bold text-ef-lime">2025</span>
+                        <button type="button" onclick="openBallonDorDetail(2025)" class="qbv-detail-btn px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-ef-lime hover:text-black text-[11px] font-semibold transition cursor-pointer justify-self-center">Chi tiết</button>
+                        <span class="truncate text-right" title="Ousmane Dembélé (Pháp)">Ousmane Dembélé (Pháp)</span>
+                    </li>
                 </ul>
             </fieldset>
         </section>
 
-        <!-- ==================== MỤC MỚI 2: VIDEO HIGHLIGHT RONALDO TỰ PHÁT ==================== -->
+        <!-- VIDEO HIGHLIGHT RONALDO -->
         <section id="ronaldoVideoSection" class="space-y-4">
             <div class="flex items-center justify-between">
                 <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-base">Cristiano Ronaldo – Highlight Video</h2>
@@ -142,7 +244,6 @@
             </div>
 
             <div class="bg-ef-surface border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl overflow-hidden">
-                <!-- Đặt file video tên ronaldo_highlight.mp4 vào chung thư mục với index.html -->
                 <video
                     class="w-full max-h-[500px] rounded-xl bg-black object-cover"
                     autoplay
@@ -156,7 +257,7 @@
             </div>
         </section>
 
-        <!-- ==================== MỤC MỚI 3: BẢNG BÀN THẮNG MESSI NĂM 2012 (TABLE) ==================== -->
+        <!-- BẢNG BÀN THẮNG MESSI NĂM 2012 -->
         <section id="messi2012Section" class="bg-ef-surface border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-base sm:text-lg">
@@ -225,9 +326,94 @@
             </div>
         </section>
 
+        <!-- BẢNG PHÂN CÔNG NHIỆM VỤ -->
+        <section id="teamAssignmentSection" class="bg-ef-surface border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-lg sm:text-xl text-white">
+                    Bảng Phân Công Nhiệm Vụ Nhóm 8 <span class="text-ef-lime">(Lớp 12A10)</span>
+                </h2>
+                <span class="text-xs text-slate-400">Tin 12 • Project Overview</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead>
+                        <tr class="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-ef-panel/60">
+                            <th class="py-3 px-4 rounded-tl-xl w-16">STT</th>
+                            <th class="py-3 px-4 w-56">Họ và Tên (Vai trò)</th>
+                            <th class="py-3 px-4">Nhiệm vụ phân công</th>
+                            <th class="py-3 px-4 rounded-tr-xl text-right w-36">Tiến độ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-xs sm:text-sm">
+                        <tr class="hover:bg-white/[0.03] transition">
+                            <td class="py-4 px-4 font-bold text-slate-300 align-top">43</td>
+                            <td class="py-4 px-4 align-top">
+                                <div class="font-bold text-white">Huỳnh Ngọc Tùng</div>
+                                <div class="text-xs font-medium text-ef-lime mt-0.5">JS Lead</div>
+                            </td>
+                            <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                                Phát triển toàn bộ hệ thống JavaScript, đồng bộ Firebase Auth &amp; Firestore Cloud, bộ lọc/tìm kiếm &amp; trang chi tiết cầu thủ
+                            </td>
+                            <td class="py-4 px-4 text-right align-top">
+                                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                    100% Hoàn Thành
+                                </span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.03] transition">
+                            <td class="py-4 px-4 font-bold text-slate-300 align-top">17</td>
+                            <td class="py-4 px-4 align-top">
+                                <div class="font-bold text-white">Trần Hạo Lâm</div>
+                                <div class="text-xs font-medium text-ef-lime mt-0.5">Design Lead</div>
+                            </td>
+                            <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                                Dựng khung cấu trúc HTML5 tổng thể, định hướng giao diện dark mode eFHUB 27, thiết kế CSS &amp; tối ưu Responsive
+                            </td>
+                            <td class="py-4 px-4 text-right align-top">
+                                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                    100% Hoàn Thành
+                                </span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.03] transition">
+                            <td class="py-4 px-4 font-bold text-slate-300 align-top">09</td>
+                            <td class="py-4 px-4 align-top">
+                                <div class="font-bold text-white">Bùi Trung Hiếu</div>
+                                <div class="text-xs font-medium text-ef-lime mt-0.5">Data Collector</div>
+                            </td>
+                            <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                                Đề xuất phương pháp triển khai, tổng hợp dữ liệu cầu thủ – huấn luyện viên, booster &amp; kiểm tra chéo thông tin
+                            </td>
+                            <td class="py-4 px-4 text-right align-top">
+                                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                    100% Hoàn Thành
+                                </span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.03] transition">
+                            <td class="py-4 px-4 font-bold text-slate-300 align-top">07</td>
+                            <td class="py-4 px-4 align-top">
+                                <div class="font-bold text-white">Viên Ngọc Hoàng Bảo</div>
+                                <div class="text-xs font-medium text-ef-lime mt-0.5">Content Creator</div>
+                            </td>
+                            <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
+                                Lên ý tưởng concept giao diện &amp; trải nghiệm người dùng, sưu tầm hình ảnh chân dung cầu thủ/HLV &amp; tư liệu trực quan
+                            </td>
+                            <td class="py-4 px-4 text-right align-top">
+                                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                    100% Hoàn Thành
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
     </main>
 
-    <!-- MODAL CHI TIẾT (Dùng chung cho cả Player, Manager, Booster & Position) -->
+    <!-- MODAL CHI TIẾT -->
     <div id="mainModal" onclick="if(event.target===this) closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/80 backdrop-blur-sm">
         <div class="w-full max-w-4xl max-h-[90vh] bg-ef-surface border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-3 bg-ef-panel border-b border-white/10">
@@ -235,163 +421,71 @@
                     <span id="modalBadge" class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-ef-lime text-black">BIG TIME</span>
                     <h3 id="modalTitle" class="font-display font-extrabold italic text-xl uppercase">Title</h3>
                 </div>
-                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-600 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="modalBody" class="overflow-y-auto p-5 space-y-5"></div>
         </div>
     </div>
 
-    <!-- SUB-MODAL (Chọn Booster / Position Booster) -->
+    <!-- SUB-MODAL -->
     <div id="subModal" onclick="if(event.target===this) closeSubModal()" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 bg-black/85">
         <div class="w-full max-w-md max-h-[85vh] bg-ef-surface border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
                 <h4 id="subModalTitle" class="font-bold text-sm">Select Booster</h4>
-                <button onclick="closeSubModal()" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="closeSubModal()" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="subModalBody" class="overflow-y-auto p-4 space-y-2.5"></div>
         </div>
     </div>
 
-<!-- AUTH MODAL -->
-<div id="authModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-sm bg-ef-surface border border-white/10 rounded-2xl p-6 shadow-2xl space-y-5 relative">
-        <!-- Nút đóng (dấu X) -->
-        <button type="button" id="closeAuthModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        
-        <div class="text-center space-y-1">
-            <div class="font-display italic font-extrabold text-3xl">
-                <span class="text-ef-lime">27</span><span>eFHUB</span>
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-ef-surface border border-white/10 rounded-2xl p-6 shadow-2xl space-y-5 relative">
+            <button type="button" id="closeAuthModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-1">
+                <div class="font-display italic font-extrabold text-3xl">
+                    <span class="text-ef-lime">27</span><span>eFHUB</span>
+                </div>
+                <p id="authSubtitle" class="text-xs text-slate-400">Create an account to save your builds</p>
             </div>
-            <p id="authSubtitle" class="text-xs text-slate-400">Create an account to save your builds</p>
+
+            <form id="authForm" class="space-y-3.5">
+                <div id="emailFieldGroup">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Email Address</label>
+                    <input id="authEmail" type="email" required placeholder="manager@efhub.com" class="w-full bg-ef-bg border border-white/10 focus:border-ef-lime rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition">
+                </div>
+
+                <div id="usernameFieldGroup">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Username</label>
+                    <input id="authUsername" type="text" placeholder="e.g. ProManager" class="w-full bg-ef-bg border border-white/10 focus:border-ef-lime rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Password</label>
+                    <input id="authPassword" type="password" required placeholder="••••••••" class="w-full bg-ef-bg border border-white/10 focus:border-ef-lime rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition">
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-ef-lime hover:bg-ef-limeHover text-black font-bold text-xs shadow-lg transition cursor-pointer">
+                    Sign Up
+                </button>
+            </form>
+
+            <div class="text-center text-xs text-slate-400 pt-2 border-t border-white/5">
+                <span id="authToggleText">Already have an account?</span>
+                <button type="button" id="authToggleBtn" class="text-ef-lime font-bold ml-1 hover:underline cursor-pointer">Sign In</button>
+            </div>
         </div>
-
-        <form id="authForm" class="space-y-3.5">
-    <div id="emailFieldGroup">
-        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Email Address</label>
-        <input id="authEmail" type="email" required placeholder="manager@efhub.com" class="w-full bg-ef-bg border border-white/10 focus:border-ef-lime rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition">
     </div>
-
-    <div id="usernameFieldGroup">
-        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Username</label>
-        <input id="authUsername" type="text" placeholder="e.g. ProManager" class="w-full bg-ef-bg border border-white/10 focus:border-ef-lime rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition">
-    </div>
-
-    <div>
-        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Password</label>
-        <input id="authPassword" type="password" required placeholder="••••••••" class="w-full bg-ef-bg border border-white/10 focus:border-ef-lime rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition">
-    </div>
-
-    <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-ef-lime hover:bg-ef-limeHover text-black font-bold text-xs shadow-lg transition cursor-pointer">
-        Sign Up
-    </button>
-</form>
-
-        <div class="text-center text-xs text-slate-400 pt-2 border-t border-white/5">
-            <span id="authToggleText">Already have an account?</span>
-            <button type="button" id="authToggleBtn" class="text-ef-lime font-bold ml-1 hover:underline cursor-pointer">Sign In</button>
-        </div>
-    </div>
-</div>
 
     <!-- TOAST -->
     <div id="toast" class="fixed bottom-5 right-5 z-[9999] translate-y-20 opacity-0 transition-all duration-300 bg-[#1b1d24] border border-ef-lime text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5">
-    <i class="fa-solid fa-circle-exclamation text-rose-400 text-sm" id="toastIcon"></i>
-    <span id="toastMsg"></span>
-</div>
-
-    <!-- BẢNG PHÂN CÔNG NHIỆM VỤ -->
-<section id="teamAssignmentSection" class="max-w-7xl mx-auto px-4 pb-12 pt-2">
-    <div class="bg-ef-surface border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-            <h2 class="border-l-[3px] border-ef-lime pl-2.5 font-bold text-lg sm:text-xl text-white">
-                Bảng Phân Công Nhiệm Vụ Nhóm 8 <span class="text-ef-lime">(Lớp 12A10)</span>
-            </h2>
-            <span class="text-xs text-slate-400">Tin 12 • Project Overview</span>
-        </div>
-
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[680px]">
-                <thead>
-                    <tr class="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-ef-panel/60">
-                        <th class="py-3 px-4 rounded-tl-xl w-16">STT</th>
-                        <th class="py-3 px-4 w-56">Họ và Tên (Vai trò)</th>
-                        <th class="py-3 px-4">Nhiệm vụ phân công</th>
-                        <th class="py-3 px-4 rounded-tr-xl text-right w-36">Tiến độ</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-white/5 text-xs sm:text-sm">
-                    <tr class="hover:bg-white/[0.03] transition">
-                        <td class="py-4 px-4 font-bold text-slate-300 align-top">43</td>
-                        <td class="py-4 px-4 align-top">
-                            <div class="font-bold text-white">Huỳnh Ngọc Tùng</div>
-                            <div class="text-xs font-medium text-ef-lime mt-0.5">JS Lead</div>
-                        </td>
-                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
-                            Phát triển toàn bộ hệ thống JavaScript, đồng bộ Firebase Auth &amp; Firestore Cloud, bộ lọc/tìm kiếm &amp; trang chi tiết cầu thủ
-                        </td>
-                        <td class="py-4 px-4 text-right align-top">
-                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
-                                100% Hoàn Thành
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr class="hover:bg-white/[0.03] transition">
-                        <td class="py-4 px-4 font-bold text-slate-300 align-top">17</td>
-                        <td class="py-4 px-4 align-top">
-                            <div class="font-bold text-white">Trần Hạo Lâm</div>
-                            <div class="text-xs font-medium text-ef-lime mt-0.5">Design Lead</div>
-                        </td>
-                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
-                            Dựng khung cấu trúc HTML5 tổng thể, định hướng giao diện dark mode eFHUB 27, thiết kế CSS &amp; tối ưu Responsive
-                        </td>
-                        <td class="py-4 px-4 text-right align-top">
-                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
-                                100% Hoàn Thành
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr class="hover:bg-white/[0.03] transition">
-                        <td class="py-4 px-4 font-bold text-slate-300 align-top">09</td>
-                        <td class="py-4 px-4 align-top">
-                            <div class="font-bold text-white">Bùi Trung Hiếu</div>
-                            <div class="text-xs font-medium text-ef-lime mt-0.5">Data Collector</div>
-                        </td>
-                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
-                            Đề xuất phương pháp triển khai, tổng hợp dữ liệu cầu thủ – huấn luyện viên, booster &amp; kiểm tra chéo thông tin
-                        </td>
-                        <td class="py-4 px-4 text-right align-top">
-                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
-                                100% Hoàn Thành
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr class="hover:bg-white/[0.03] transition">
-                        <td class="py-4 px-4 font-bold text-slate-300 align-top">07</td>
-                        <td class="py-4 px-4 align-top">
-                            <div class="font-bold text-white">Viên Ngọc Hoàng Bảo</div>
-                            <div class="text-xs font-medium text-ef-lime mt-0.5">Content Creator</div>
-                        </td>
-                        <td class="py-4 px-4 text-slate-300 leading-relaxed align-top">
-                            Lên ý tưởng concept giao diện &amp; trải nghiệm người dùng, sưu tầm hình ảnh chân dung cầu thủ/HLV &amp; tư liệu trực quan
-                        </td>
-                        <td class="py-4 px-4 text-right align-top">
-                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
-                                100% Hoàn Thành
-                            </span>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <i class="fa-solid fa-circle-exclamation text-rose-400 text-sm" id="toastIcon"></i>
+        <span id="toastMsg"></span>
     </div>
-</section>
 
     <script type="module" src="js_source.js"></script>
-
 </body>
 </html>
