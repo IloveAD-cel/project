@@ -13,3 +13,5 @@ mỗi lần thì ghi một cái log dưới này:
 17/11/26 - 22:46 - QOL, đăng nhập 
 
 29/11/26 - 11:29 - Thêm những cái cần thiết cho bảng điểm
+
+05/12/26 - 10:40 - giúp list qbv nhìn xịn hơn (thg nào làm tiếp iframe đi)
