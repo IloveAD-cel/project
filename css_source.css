@@ -190,24 +190,24 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
     mask-image: linear-gradient(to bottom, transparent 0%, #000 50%, transparent 100%);
 }
 
-/* Sân khấu hành động ở đáy màn hình */
+/* Sân khấu hành động ở đáy màn hình - tối ưu cho cả 100% zoom lẫn màn hình rộng */
 .action-stage {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 2.5vh;
-    height: 300px;
+    bottom: clamp(10px, 2.6vh, 32px);
+    height: clamp(210px, 28vh, 300px);
 }
 
 /* ==================== CẦU THỦ KAKA (#22 AC MILAN) ==================== */
 .kaka-wrapper {
     position: absolute;
-    left: clamp(16px, 5vw, 90px);
-    bottom: 6px;
-    width: 210px;
-    height: 280px;
-    opacity: 0.78;
-    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(220, 38, 38, 0.22));
+    left: clamp(12px, 4vw, 84px);
+    bottom: 4px;
+    width: clamp(148px, 14vw, 205px);
+    height: clamp(198px, 25vh, 275px);
+    opacity: 0.85;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 18px rgba(212, 252, 36, 0.18));
     transform-origin: bottom center;
     animation: kakaBodyMotion 10s ease-in-out infinite;
 }
@@ -236,10 +236,10 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 /* Sóng xung kích khi chân chạm bóng */
 .kick-shockwave {
     position: absolute;
-    left: calc(clamp(16px, 5vw, 90px) + 150px);
-    bottom: 34px;
-    width: 72px;
-    height: 72px;
+    left: calc(clamp(12px, 4vw, 84px) + clamp(102px, 10vw, 148px));
+    bottom: clamp(22px, 3.2vh, 36px);
+    width: clamp(52px, 5vw, 72px);
+    height: clamp(52px, 5vw, 72px);
     border-radius: 50%;
     border: 2.5px solid #d4fc24;
     box-shadow: 0 0 24px rgba(212, 252, 36, 0.85), inset 0 0 14px rgba(212, 252, 36, 0.5);
@@ -251,10 +251,10 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 /* ==================== TRÁI BANH CINEMATIC ==================== */
 .ball-track-x {
     position: absolute;
-    left: calc(clamp(16px, 5vw, 90px) + 148px);
-    bottom: 24px;
-    width: 76px;
-    height: 76px;
+    left: calc(clamp(12px, 4vw, 84px) + clamp(100px, 9.8vw, 145px));
+    bottom: clamp(14px, 2.2vh, 24px);
+    width: clamp(54px, 5.2vw, 74px);
+    height: clamp(54px, 5.2vw, 74px);
     will-change: transform;
     animation: ballMoveX 10s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
 }
@@ -263,9 +263,9 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 .ball-ground-shadow {
     position: absolute;
     left: 50%;
-    bottom: -10px;
-    width: 72px;
-    height: 16px;
+    bottom: -8px;
+    width: 92%;
+    height: 14px;
     transform: translateX(-50%);
     border-radius: 50%;
     background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(212, 252, 36, 0.22) 48%, transparent 78%);
@@ -287,8 +287,8 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
     position: absolute;
     top: 50%;
     right: 45%;
-    width: 150px;
-    height: 28px;
+    width: clamp(95px, 11vw, 150px);
+    height: 24px;
     transform: translateY(-50%);
     border-radius: 999px;
     background: linear-gradient(to left, rgba(212, 252, 36, 0.55), rgba(56, 189, 248, 0.25) 45%, transparent 100%);
@@ -299,9 +299,9 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 
 .ball-glow {
     position: absolute;
-    inset: -18px;
+    inset: -16px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 252, 36, 0.22) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+    background: radial-gradient(circle, rgba(212, 252, 36, 0.24) 0%, rgba(56, 189, 248, 0.09) 45%, transparent 72%);
     filter: blur(12px);
 }
 
@@ -311,7 +311,7 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
     height: 100%;
     border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 0 24px rgba(0, 0, 0, 0.8), 0 0 14px rgba(212, 252, 36, 0.22);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.8), 0 0 14px rgba(212, 252, 36, 0.25);
 }
 
 .ball-spin {
@@ -334,14 +334,12 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 }
 
 /* ==================== KEYFRAMES CHOREOGRAPHY (CHU KỲ 10 GIÂY) ==================== */
-/* 0% - 8%: Chuẩn bị & vung chân | 11%: Chạm bóng | 11% - 50%: Bóng bay & lăn sang phải | 52% - 96%: Bóng lăn ngược lại chân Kaka */
-
 @keyframes kakaLegStrike {
     0%, 2%   { transform: rotate(6deg); }
-    8%       { transform: rotate(48deg); }   /* Vung chân ra sau lấy đà */
-    12%      { transform: rotate(-38deg); }  /* Vung mạnh sút bóng */
-    20%      { transform: rotate(-44deg); }  /* Theo đà sút */
-    32%, 95% { transform: rotate(4deg); }    /* Thu chân về thế đứng sẵn sàng */
+    8%       { transform: rotate(48deg); }
+    12%      { transform: rotate(-38deg); }
+    20%      { transform: rotate(-44deg); }
+    32%, 95% { transform: rotate(4deg); }
     100%     { transform: rotate(6deg); }
 }
 
@@ -362,7 +360,7 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 
 @keyframes kakaBodyMotion {
     0%, 7%   { transform: translateX(0px); }
-    12%      { transform: translateX(10px); }
+    12%      { transform: translateX(8px); }
     26%, 100%{ transform: translateX(0px); }
 }
 
@@ -375,17 +373,17 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 
 @keyframes ballMoveX {
     0%, 11%  { transform: translateX(0px); }
-    46%      { transform: translateX(calc(100vw - 270px)); } /* Lao sang góc phải */
-    52%      { transform: translateX(calc(100vw - 260px)); } /* Chậm lại trước khi đổi chiều */
-    95%, 100%{ transform: translateX(0px); }                 /* Lăn mượt về lại chân Kaka */
+    46%      { transform: translateX(calc(100vw - clamp(185px, 18vw, 265px))); }
+    52%      { transform: translateX(calc(100vw - clamp(180px, 17.5vw, 255px))); }
+    95%, 100%{ transform: translateX(0px); }
 }
 
 @keyframes ballMoveY {
     0%, 11%  { transform: translateY(0px); }
-    22%      { transform: translateY(-78px); }  /* Bóng bay lên sau cú sút */
-    33%      { transform: translateY(0px); }    /* Chạm cỏ nảy lần 1 */
-    39%      { transform: translateY(-24px); }  /* Nảy nhẹ lần 2 */
-    45%, 100%{ transform: translateY(0px); }    /* Lăn êm trên mặt sân trở về */
+    22%      { transform: translateY(clamp(-46px, -7vh, -76px)); }
+    33%      { transform: translateY(0px); }
+    39%      { transform: translateY(clamp(-14px, -2.5vh, -24px)); }
+    45%, 100%{ transform: translateY(0px); }
 }
 
 @keyframes ballShadowScale {
@@ -405,9 +403,9 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 
 @keyframes ballSpinRotate {
     0%, 11%  { transform: rotate(0deg); }
-    48%      { transform: rotate(1080deg); }   /* Xoay nhanh tiến tới */
+    48%      { transform: rotate(1080deg); }
     52%      { transform: rotate(1100deg); }
-    95%, 100%{ transform: rotate(0deg); }      /* Xoay ngược khi lăn về */
+    95%, 100%{ transform: rotate(0deg); }
 }
 
 @keyframes beamSwayLeft {
@@ -431,20 +429,14 @@ input[type="range"].ef-slider::-webkit-slider-thumb {
 }
 
 @media (max-width: 768px) {
-    .kaka-wrapper { width: 150px; height: 200px; left: 8px; }
-    .ball-track-x { left: 112px; width: 58px; height: 58px; }
-    .kick-shockwave { left: 114px; width: 54px; height: 54px; }
-    .ball-ground-shadow { width: 54px; height: 12px; }
+    .kaka-wrapper { width: 136px; height: 182px; left: 8px; }
+    .ball-track-x { left: 98px; width: 52px; height: 52px; }
+    .kick-shockwave { left: 100px; width: 48px; height: 48px; }
+    .ball-ground-shadow { width: 48px; height: 11px; }
     @keyframes ballMoveX {
         0%, 11%  { transform: translateX(0px); }
-        46%      { transform: translateX(calc(100vw - 185px)); }
-        52%      { transform: translateX(calc(100vw - 180px)); }
+        46%      { transform: translateX(calc(100vw - 165px)); }
+        52%      { transform: translateX(calc(100vw - 160px)); }
         95%, 100%{ transform: translateX(0px); }
     }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .kaka-wrapper, .kaka-kick-leg, .kaka-upper-body, .kaka-front-arm,
-    .ball-track-x, .ball-arc-y, .ball-spin, .ball-trail, .ball-ground-shadow,
-    .kick-shockwave, .stadium-beam, .stadium-dust { animation: none; }
 }
