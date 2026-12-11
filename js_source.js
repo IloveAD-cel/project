@@ -3,14 +3,14 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, si
 import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: ${{ secret.API_KEY }},
-  authDomain: "efhub-4fb3e.firebaseapp.com",
-  projectId: "efhub-4fb3e",
-  storageBucket: "efhub-4fb3e.firebasestorage.app",
-  messagingSenderId: "144553165940",
-  appId: "1:144553165940:web:5c9d85051eb95ebe103d21",
-  measurementId: "G-BDS3ZTE25J"
-};
+    apiKey: "AIzaSyDzqPgVWaP10gIrNR51qtc3zmenwFzQWYE",
+    authDomain: "efhub-b50f0.firebaseapp.com",
+    projectId: "efhub-b50f0",
+    storageBucket: "efhub-b50f0.firebasestorage.app",
+    messagingSenderId: "526222746302",
+    appId: "1:526222746302:web:c23117488cb997ba7834ef",
+    measurementId: "G-Q06PQ1PNPB"
+  };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
